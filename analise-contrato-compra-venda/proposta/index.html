@@ -162,6 +162,20 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
       <ul class="docs"><li><span>Serviço:</span> <b id="p-prod"></b></li><li><span>Valor do imóvel informado:</span> <b id="p-val"></b></li><li><span>Valor no Pix:</span> <b id="p-pix"></b></li><li><span>Prazo de entrega:</span> <span id="p-prazo"></span></li></ul>
       <p class="alert" id="p-falt" hidden></p>
       <p class="alert" id="p-conf" style="margin-top:10px"><b>Conferência do valor.</b> Os honorários foram calculados sobre o valor do imóvel que você informou. Esse valor será conferido com a minuta, a matrícula e o IPTU enviados. Se algum deles indicar valor maior, os honorários são recalculados e a entrega depende do pagamento da diferença, conforme a cláusula quarta.</p></div>
+    <div class="box" id="parecer-bloco" style="margin-bottom:20px" hidden>
+      <h3>Parecer jurídico: quando é indicado</h3>
+      <p style="font-size:14.5px">A proposta acima é de análise do contrato, com relatório de riscos e recomendações de ajuste, e atende à maior parte dos casos. O parecer jurídico é um documento formal, fundamentado e assinado pelo advogado, e costuma ser indicado em situações como:</p>
+      <ul class="docs"><li>quando o documento precisa ser apresentado a banco, a corretor, à outra parte ou em eventual discussão judicial;</li><li>quando há questão jurídica complexa, como imóvel em inventário, com vários titulares, penhora, alienação fiduciária ou cláusulas controvertidas;</li><li>quando o negócio é de valor elevado ou envolve parcelamento direto com o vendedor e garantias a definir.</li></ul>
+      <p class="alert" style="margin-top:12px"><b>Aviso sobre os honorários.</b> O parecer exige trabalho de fundamentação mais extenso, e por isso os honorários são maiores do que os da análise, em regra com base na tabela de honorários da OAB. Ao ver o orçamento do parecer, o valor da análise com relatório continuará disponível nesta página, e você poderá escolher o que preferir antes do aceite.</p>
+      <label class="chk" style="margin-top:10px"><input type="checkbox" id="pc-ciente"><span>Estou ciente de que o orçamento do parecer jurídico virá com valor maior do que o da análise com relatório.</span></label>
+      <button class="btn-go" id="pc-btn" type="button" style="margin-top:10px">Ver o orçamento do parecer (valor maior)</button><p class="msg" id="pc-m" role="status"></p>
+    </div>
+    <div class="box" id="analise-bloco" style="margin-bottom:20px" hidden>
+      <h3>Parecer ou análise: escolha antes do aceite</h3>
+      <p style="font-size:14.5px;margin:0 0 6px">O orçamento do parecer jurídico está acima, e ele tem valor maior. Se preferir, você pode contratar apenas a análise com relatório de riscos.</p>
+      <ul class="docs"><li><span>Parecer jurídico assinado:</span> <b id="v-par"></b> <span>(Pix)</span></li><li><span>Análise com relatório:</span> <b id="v-ana"></b> <span>(Pix)</span></li></ul>
+      <button class="btn-go" id="an-btn" type="button" style="margin-top:10px">Prefiro a análise com relatório</button><p class="msg" id="an-m" role="status"></p>
+    </div>
     <div class="up-i" style="display:block;margin-bottom:16px"><b>Forma de pagamento</b>
       <div class="fld" style="margin-top:8px"><select id="metodo"></select></div>
       <p style="font-size:12.5px;margin:6px 0 0">O Pix é o valor-base. No cartão, as taxas da operadora são repassadas ao contratante. O valor acima é uma simulação aproximada; o total exato, com a taxa, é exibido na tela de pagamento antes da confirmação. A nota fiscal de serviços é emitida sobre o valor dos honorários.</p></div>
@@ -185,6 +199,10 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     var _prod=j.produto==='parecer'?'Parecer jurídico assinado':'Análise com relatório';document.querySelectorAll('[data-f]').forEach(function(e){var k=e.getAttribute('data-f');e.textContent=k==='nome'?j.nome:k==='produto'?_prod:brl(j.pix);});$('#p-prod').textContent=j.produto==='parecer'?'Parecer jurídico assinado':'Análise com relatório';$('#p-pix').textContent=brl(j.pix);$('#p-val').textContent=brl(j.valor);if(j.valor_base&&j.valor_base>j.valor){var pc=$('#p-conf');pc.innerHTML+=' Consta em nosso cadastro valor maior informado anteriormente para este CPF, e o cálculo considerou '+brl(j.valor_base)+', conforme a cláusula quarta.';}$('#p-prazo').textContent=j.prazo;
     var s=$('#metodo');s.innerHTML='<option value="pix">Pix: '+brl(j.pix)+'</option>';
     Object.keys(j.cartao).sort(function(a,b){return a-b;}).forEach(function(n){var o=document.createElement('option');o.value='cartao:'+n;o.textContent='Cartão em '+n+'x: total aprox. '+brl(j.cartao[n])+' ('+n+'x de '+brl(j.cartao[n]/n)+')';s.appendChild(o);});
+    if(j.estado==='proposta'){if(j.produto==='parecer'){$('#analise-bloco').hidden=false;$('#v-par').textContent=brl(j.pix);$('#v-ana').textContent=j.pix_analise?brl(j.pix_analise):'consulte a proposta';}else $('#parecer-bloco').hidden=false;}
+    function troca(prod,btn,msg,ciente){btn.disabled=true;fetch(API+'/api/produto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,t:t,produto:prod,ciente:ciente})}).then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.erro||'Não foi possível alterar.');location.reload();});}).catch(function(e){btn.disabled=false;msg.className='msg err';msg.textContent=e.message;});}
+    $('#pc-btn').addEventListener('click',function(){var m=$('#pc-m');if(!$('#pc-ciente').checked){m.className='msg err';m.textContent='Marque a ciência sobre os honorários para continuar.';return;}troca('parecer',$('#pc-btn'),m,true);});
+    $('#an-btn').addEventListener('click',function(){troca('analise',$('#an-btn'),$('#an-m'),false);});
     if(j.faltantes&&j.faltantes.length){var f=$('#p-falt');f.hidden=false;f.innerHTML='<b>Documentos não enviados:</b> a análise será feita com ressalva expressa de que fica prejudicada e condicionada à ausência desses documentos, cujo conteúdo pode alterar as conclusões.';}
   }).catch(function(e){$('#tit').className='';$('#tit').textContent='Não encontramos esta proposta. Volte à página da análise e refaça o cadastro.';});
   $('#pagar').addEventListener('click',function(){var m=$('#m'),b=$('#pagar');if(!$('#aceite').checked){m.className='msg err';m.textContent='Marque o aceite do contrato para continuar.';return;}
