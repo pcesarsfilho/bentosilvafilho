@@ -146,4 +146,8 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
   <span class="soc">Serviço prestado por Paulo César Filho Sociedade Individual de Advocacia · CNPJ 66.440.951/0001-90 · Registro na OAB/MG nº OABMG22728</span></p>
 </div></footer>
 
+<script>
+(function(){try{var q=new URLSearchParams(location.search);if(!q.get('order_nsu')||!q.get('transaction_nsu')||!window.BSF_API)return;
+fetch(window.BSF_API+'/api/confirmar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_nsu:q.get('order_nsu'),transaction_nsu:q.get('transaction_nsu'),slug:q.get('slug'),receipt_url:q.get('receipt_url')})}).catch(function(){});}catch(e){}})();
+</script>
 </body></html>
