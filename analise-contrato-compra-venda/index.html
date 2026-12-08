@@ -124,6 +124,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 .up-i input[type=file]{display:none}
 .warn{background:#fff;border:1px solid #E7DECD;border-left:5px solid #A32020;border-radius:12px;padding:22px 24px}
 .warn h3{font-family:var(--display);font-size:26px;margin:0 0 10px}.warn ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.evid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.ev{background:#fff;border:1px solid #E6DCC6;border-top:3px solid var(--gold);border-radius:14px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(14,31,53,.06)}.ev b{display:block;color:var(--navy);font-size:15.5px;line-height:1.3;margin-bottom:6px}.ev p{margin:0;font-size:14px;line-height:1.5;color:#3d4756}@media(max-width:980px){.evid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.evid{grid-template-columns:1fr}}
 .serio{background:var(--navy);color:var(--cream);border-radius:16px;padding:24px 26px;margin-top:22px;font-size:16px}.serio b{color:var(--gold)}
 .wa-card{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E7DECD;border-radius:16px;padding:22px 26px}
 .wa-card p{margin:0;max-width:56ch;font-size:15.5px}
@@ -271,8 +272,8 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 <section class="hero"><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><div class="wrap hero-in">
   <div>
     <div class="eyebrow">Análise de contrato de compra e venda · 100% online</div>
-    <h1>Seu contrato de imóvel analisado por advogado, <em>sem sair de casa.</em></h1>
-    <p class="lead">Envie a minuta e os documentos pela internet. Um advogado inscrito na OAB confere cada cláusula e você recebe o relatório pronto: o que está regular, o que oferece risco e o que ajustar antes de assinar.</p>
+    <h1>Imóvel é coisa séria. Tenha o contrato analisado por advogado, <em>sem sair de casa.</em></h1>
+    <p class="lead">Comprar ou vender um imóvel costuma ser o maior negócio da vida de uma família. Envie a minuta e os documentos pela internet: um advogado inscrito na OAB confere cada cláusula e você recebe o relatório pronto: o que está regular, o que oferece risco e o que ajustar antes de assinar.</p>
     <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.6v.1"/></svg><span><b>Recebeu uma minuta pronta da corretora ou da imobiliária?</b> Assinar sem verificação profissional pode gerar transtornos e prejuízo financeiro lá na frente.</span></p><ul class="pills"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Rápido</b><span>Entrega em 2 a 3 dias úteis após documentos completos e pagamento confirmado</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Fácil</b><span>Do cadastro ao relatório, tudo pelo celular ou computador</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Seguro</b><span>Advogado responsável, sigilo profissional e assinatura eletrônica</span></li></ul><div class="mock" aria-label="Exemplo ilustrativo de quadro de riscos">
   <div class="scan" aria-hidden="true"></div>
   <div class="mock-h"><span>QUADRO DE RISCOS</span><i>exemplo ilustrativo</i></div>
@@ -392,6 +393,12 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     </ul></div>
   </div>
   <div class="serio"><b>Imóvel é coisa séria.</b> É onde você vai morar, investir e, muitas vezes, onde está o patrimônio de uma vida. Um negócio mal feito pode terminar em ação judicial, perda de sinal ou dívida herdada do vendedor. Conhecer os riscos antes de assinar é a forma mais segura de evitar esses problemas.</div>
+  <div class="evid">
+    <div class="ev"><b>Costuma ser o maior negócio de uma vida</b><p>O valor do imóvel, em geral, representa anos de trabalho e de poupança, e muitas vezes um financiamento de décadas. Um erro de redação pesa por todo esse período.</p></div>
+    <div class="ev"><b>A propriedade só passa com o registro</b><p>O Código Civil (art. 1.245) estabelece que a propriedade se transfere mediante o registro do título no Registro de Imóveis. Assinar o contrato não basta, e falhas de documentação costumam aparecer só nessa etapa.</p></div>
+    <div class="ev"><b>Depois de assinado, desfazer é difícil</b><p>Cláusulas de multa, de sinal (arras, arts. 417 a 420 do Código Civil) e de prazos geram obrigações que, se mal compreendidas, levam a perdas financeiras e a discussões judiciais demoradas.</p></div>
+    <div class="ev"><b>Problemas do vendedor podem alcançar o comprador</b><p>Dívidas, ações e restrições ligadas ao vendedor ou ao próprio imóvel precisam ser conferidas nas certidões e na matrícula antes da assinatura, e não depois.</p></div>
+  </div>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
@@ -506,7 +513,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
   var st=document.getElementById('stk'),f=document.getElementById('cadastro');
   function sc(){var r=f.getBoundingClientRect();var vis=r.top<window.innerHeight*.8&&r.bottom>0;st.classList.toggle('on',window.scrollY>500&&!vis);}
   window.addEventListener('scroll',sc,{passive:true});sc();
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});var n=0,lastP=null;document.querySelectorAll('.bn,.hip,.steps li,.cmp-c,.warn,.serio,.trust div,.check,.sheet,.eyebrow.dk').forEach(function(el){if(el.classList.contains('eyebrow')){io.observe(el);return;}if(el.parentNode!==lastP){n=0;lastP=el.parentNode;}el.style.setProperty('--d',(n++*0.09)+'s');el.classList.add('rv');io.observe(el);});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});var n=0,lastP=null;document.querySelectorAll('.bn,.hip,.steps li,.cmp-c,.warn,.serio,.ev,.trust div,.check,.sheet,.eyebrow.dk').forEach(function(el){if(el.classList.contains('eyebrow')){io.observe(el);return;}if(el.parentNode!==lastP){n=0;lastP=el.parentNode;}el.style.setProperty('--d',(n++*0.09)+'s');el.classList.add('rv');io.observe(el);});}
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   var cio=('IntersectionObserver' in window&&!red)?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,to=+el.getAttribute('data-count'),t0=null;(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(performance.now());});},{threshold:.6}):null;
   if(cio)document.querySelectorAll('[data-count]').forEach(function(el){el.textContent='0';cio.observe(el);});
