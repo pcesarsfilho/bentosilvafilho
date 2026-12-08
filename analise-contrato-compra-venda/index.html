@@ -270,6 +270,9 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 .hero-side{align-self:center}.hs-card{background:#FBF8F0;border-radius:18px;padding:22px;color:#1F2937;box-shadow:0 24px 50px rgba(0,0,0,.35)}.hs-card h2{margin:0 0 4px;font-size:24px;color:var(--navy)}.hs-card p{margin:0 0 14px;font-size:14.5px}
 .hs-b{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--gold)}.hs-b b{font-size:16px}.hs-b span{font-size:13px;color:#D6B26A}.hs-b:hover{transform:translateY(-2px)}
 .hs-l{display:block;text-align:center;font-size:14px;color:var(--navy);text-decoration:underline;margin-top:4px}
+.hero-in{align-items:start !important}#cadastro{scroll-margin-top:150px}.hero-side{align-self:start !important;margin-top:8px}
+#comecar{scroll-margin-top:72px}#guia{scroll-margin-top:72px}
+.hs-l{border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-weight:600;text-decoration:none !important;background:#fff}
 .gs{scroll-margin-top:80px}
 #comecar .form-card{box-shadow:0 10px 30px rgba(14,27,51,.12)}
 </style>
@@ -413,20 +416,20 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="eyebrow dk">Esclarecimento</div>
-  <h2>A leitura jurídica do contrato <em>é uma etapa própria</em></h2>
+  <div class="eyebrow dk">Aviso importante</div>
+  <h2>Assinar sem verificação jurídica <em>pode custar caro</em></h2>
   <div class="warns">
-  <div class="warn gold"><h3>Minuta fornecida por terceiros</h3>
+  <div class="warn gold"><span class="warn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>Minuta pronta da corretora ou da imobiliária</h3>
     <ul>
-      <li><b>Minutas padronizadas atendem a muitos negócios.</b> Por isso podem não considerar as particularidades da matrícula, do vendedor e da forma de pagamento do seu caso.</li>
-      <li><b>Cada profissional cumpre o seu papel.</b> A corretagem e a intermediação aproximam as partes. A consultoria e a análise jurídica de cláusulas são atividades da advocacia (Estatuto da OAB, art. 1º, II).</li>
-      <li><b>O momento adequado é antes de assinar.</b> Depois da assinatura, alterar uma cláusula costuma exigir acordo da outra parte ou ação judicial.</li>
+      <li><b>A minuta atende ao negócio, não necessariamente ao seu caso.</b> Minutas padronizadas servem a muitos negócios e podem não considerar a matrícula, o vendedor e a forma de pagamento da sua situação.</li>
+      <li><b>Limitar-se a ela é arriscado.</b> A corretagem e a imobiliária cumprem o seu papel na aproximação das partes, mas a análise jurídica das cláusulas é atividade da advocacia (Estatuto da OAB, art. 1º, II), e só o advogado tem a expertise para fazê-la.</li>
+      <li><b>O momento certo é antes de assinar.</b> Depois da assinatura, corrigir uma cláusula costuma exigir acordo da outra parte ou ação judicial.</li>
     </ul></div>
-  <div class="warn"><h3>Ferramentas automatizadas de leitura</h3>
+  <div class="warn"><span class="warn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 16h5"/></svg></span><h3>Análise feita apenas com inteligência artificial</h3>
     <ul>
-      <li><b>Leem o texto, mas não conhecem o caso inteiro.</b> O contrato depende da matrícula, das certidões e das condições do negócio, que ficam fora da minuta.</li>
-      <li><b>Podem apresentar informação incorreta.</b> Sistemas de IA generativa já produziram referências a leis e decisões inexistentes, e a conferência por profissional é indispensável.</li>
-      <li><b>Não assumem responsabilidade profissional.</b> O advogado responde pelo que assina e está sujeito ao sigilo profissional e ao Código de Ética.</li>
+      <li><b>Ela lê o texto, mas não conhece o seu caso inteiro.</b> O contrato depende da matrícula, das certidões, do vendedor e da forma de pagamento, que ficam fora da minuta.</li>
+      <li><b>Pode errar com aparência de certeza.</b> Sistemas de IA generativa já produziram referências a leis e decisões que não existem, e a conferência por advogado é indispensável.</li>
+      <li><b>Limitar-se a ela é arriscado.</b> A análise jurídica exige expertise e responsabilidade profissional: o advogado responde pelo que assina e está sujeito ao sigilo profissional e ao Código de Ética.</li>
     </ul></div>
   </div>
   <div class="serio"><b>Imóvel é coisa séria.</b> A análise jurídica examina as cláusulas do contrato, a matrícula e as certidões para que comprador e vendedor conheçam, antes de assinar, os direitos e as obrigações que assumem. O imóvel é onde você vai morar, investir e, muitas vezes, onde está o patrimônio de uma vida. Um negócio mal feito pode terminar em ação judicial, perda de sinal ou dívida herdada do vendedor. Conhecer os riscos antes de assinar é a forma mais segura de evitar esses problemas.</div>
@@ -561,6 +564,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 var ch=document.querySelectorAll('.gch button'),ps=document.querySelectorAll('.gp');
 function show(k){ch.forEach(function(b){b.setAttribute('aria-selected',b.dataset.g===k)});ps.forEach(function(p){p.hidden=p.dataset.p!==k});try{if(window.gtag)gtag('event','guia_escolha',{perfil:k});}catch(e){}}
 ch.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.g)})});show('comprar');
+document.querySelectorAll('a[href="#cadastro"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('comecar').scrollIntoView({behavior:'smooth',block:'start'});})});
 document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.go)})});
 })();
 </script>
