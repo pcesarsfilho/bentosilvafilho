@@ -129,7 +129,61 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 .wa-card p{margin:0;max-width:56ch;font-size:15.5px}
 .foot .soc{display:block;margin-top:6px;font-size:11px;opacity:.85}
 @media(max-width:620px){.opts{grid-template-columns:1fr}.form-card{padding:20px 16px}}
-.top .wa-sm[href='#cadastro']{width:auto !important;height:auto !important;padding:10px 14px !important;border-radius:999px !important;font-size:12.5px;white-space:nowrap}</style>
+.top .wa-sm[href='#cadastro']{width:auto !important;height:auto !important;padding:10px 14px !important;border-radius:999px !important;font-size:12.5px;white-space:nowrap}
+/* Reformulação comercial */
+.hero{padding:44px 0 56px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(201,165,90,.16),transparent 45%),radial-gradient(circle at 5% 90%,rgba(60,100,180,.18),transparent 40%);pointer-events:none}
+.hero-in{position:relative}
+.hero h1{font-size:clamp(36px,5.2vw,58px)}
+.pills{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pills li{background:rgba(255,255,255,.06);border:1px solid rgba(201,165,90,.35);border-radius:14px;padding:14px 14px 12px;transition:transform .2s,background .2s}
+.pills li:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
+.pills svg{width:26px;height:26px;color:var(--gold);display:block;margin-bottom:6px}
+.pills b{display:block;color:#FBF6EC;font-size:15px;font-weight:700}
+.pills span{display:block;color:#CFC8B8;font-size:12.5px;line-height:1.4;margin-top:2px}
+.mock{margin-top:22px;background:#FBF8F0;border-radius:16px;padding:16px 16px 12px;box-shadow:0 24px 50px rgba(0,0,0,.4);color:#2B2B2B;max-width:470px;position:relative;overflow:hidden}
+.mock-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.04em;margin-bottom:8px}
+.mock-h i{font-style:normal;font-weight:600;color:#7B7465;font-size:11px}
+.mock-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EADFC9;font-size:12.5px;opacity:0;transform:translateY(8px);animation:rin .6s forwards}
+.mock-r:nth-of-type(2){animation-delay:.5s}.mock-r:nth-of-type(3){animation-delay:1.2s}.mock-r:nth-of-type(4){animation-delay:1.9s}.mock-r:nth-of-type(5){animation-delay:2.6s}
+@keyframes rin{to{opacity:1;transform:none}}
+.mock-r em{font-style:normal;flex:0 0 auto;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;color:#fff}
+.mock-r .a{background:#B3261E}.mock-r .m{background:#C98A12}.mock-r .b{background:#2E8B57}
+.mock-r span{flex:1;line-height:1.35}
+.mock-f{margin-top:6px;font-size:10.5px;color:#8A8270}
+.scan{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(180deg,rgba(201,165,90,0),rgba(201,165,90,.28),rgba(201,165,90,0));animation:scan 3.6s ease-in-out 2 ;pointer-events:none}
+@keyframes scan{0%{transform:translateY(-50px)}100%{transform:translateY(250px)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.in-view .rv,.rv.in{opacity:1;transform:none}
+.tabs{display:inline-flex;background:#fff;border:1px solid #E7DECD;border-radius:999px;padding:4px;margin:0 0 18px}
+.tabs button{border:0;background:transparent;font:600 14px var(--body);color:var(--navy);padding:10px 20px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#FBF6EC}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.sheet{background:#fff;border:1px solid #E7DECD;border-radius:16px;padding:22px;box-shadow:0 14px 34px rgba(14,27,51,.1)}
+.sheet h3{font-family:var(--display);font-size:24px;margin:0 0 4px}
+.sheet .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+.sheet .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #F0E8D8;font-size:14px}
+.sheet .row em{font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;color:#fff;flex:0 0 auto;margin-top:1px}
+.sheet .row .a{background:#B3261E}.sheet .row .m{background:#C98A12}.sheet .row .b{background:#2E8B57}
+.sheet small{display:block;color:#8A8270;font-size:11.5px;margin-top:10px}
+.demo ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}
+.demo li{display:flex;gap:10px;font-size:16px}.demo li svg{width:22px;height:22px;color:var(--gold);flex:0 0 auto;margin-top:2px}
+.check{background:#fff;border:1px solid #E7DECD;border-radius:18px;padding:26px;box-shadow:0 10px 26px rgba(14,27,51,.07);display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E7DECD;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14.5px;background:#FFFDF8;transition:border-color .2s,background .2s}
+.check label:has(input:checked){border-color:var(--gold);background:#FBF3DF}
+.check input{width:18px;height:18px;margin-top:2px;flex:0 0 auto}
+.res{background:var(--navy);color:var(--cream);border-radius:14px;padding:22px;min-height:100%}
+.res h3{color:#FBF6EC;font-family:var(--display);font-size:24px;margin:0 0 10px}
+.res ul{margin:0 0 16px;padding-left:18px;display:grid;gap:8px;font-size:14.5px}
+.res .none{color:#B9B2A2;font-size:14.5px;margin:0 0 16px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.trust div{background:#fff;border:1px solid #E7DECD;border-radius:14px;padding:16px;text-align:center}
+.trust svg{width:28px;height:28px;color:var(--gold);margin:0 auto 6px;display:block}
+.trust b{display:block;color:var(--navy);font-size:14px}.trust span{font-size:12.5px;color:#6B6455;line-height:1.4;display:block;margin-top:3px}
+@media(max-width:900px){.pills{grid-template-columns:1fr}.pills li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;padding:10px 12px}.pills svg{grid-row:span 2;margin:0}.demo,.check{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}.mock{max-width:none}}
+@media(max-width:620px){.hero{padding:26px 0 36px}.mock-r:nth-of-type(5){display:none}.check{padding:18px}}
+@media(prefers-reduced-motion:reduce){.mock-r{opacity:1;transform:none;animation:none}.scan{display:none}.rv{opacity:1;transform:none;transition:none}}
+@media(min-width:901px){.sticky{display:none}}</style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Análise de contrato de compra e venda de imóvel online", "serviceType": "Análise jurídica de contrato de compra e venda de imóvel", "description": "Análise de contrato de compra e venda de imóvel por advogado inscrito na OAB, com relatório de riscos ou parecer jurídico assinado, de forma 100% online.", "url": "https://bentosilvafilho.com.br/analise-contrato-compra-venda/", "areaServed": {"@type": "Country", "name": "Brasil"}, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://bentosilvafilho.com.br/analise-contrato-compra-venda/#cadastro"}, "provider": {"@type": "LegalService", "name": "Bento & Silva Filho Advogados", "url": "https://bentosilvafilho.com.br/", "address": {"@type": "PostalAddress", "addressLocality": "Poços de Caldas", "addressRegion": "MG", "addressCountry": "BR"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "A proposta é personalizada e apresentada depois do envio dos documentos, porque depende do contrato e da documentação do seu caso. Você só paga se aceitar a proposta e o contrato de honorários."}}, {"@type": "Question", "name": "Em quanto tempo recebo a análise?", "acceptedAnswer": {"@type": "Answer", "text": "Em 2 a 3 dias úteis, contados da confirmação do pagamento e do recebimento dos documentos."}}, {"@type": "Question", "name": "Preciso ir ao escritório?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O cadastro, o envio dos documentos, a assinatura eletrônica do contrato de honorários, o pagamento e a entrega são feitos pela internet."}}, {"@type": "Question", "name": "Meus documentos ficam protegidos?", "acceptedAnswer": {"@type": "Answer", "text": "Os documentos são usados apenas para a prestação do serviço e ficam sujeitos ao sigilo profissional do advogado e à Lei Geral de Proteção de Dados. Veja a Política de privacidade."}}, {"@type": "Question", "name": "A análise garante que o negócio é seguro?", "acceptedAnswer": {"@type": "Answer", "text": "A análise aponta os riscos que o contrato e os documentos enviados permitem identificar. Ela não substitui a conferência dos documentos que não foram apresentados, e as conclusões podem mudar se novos documentos surgirem."}}, {"@type": "Question", "name": "Quem faz a análise?", "acceptedAnswer": {"@type": "Answer", "text": "A análise é feita e assinada por advogado inscrito na OAB, Dr. Paulo César Silva Filho, OAB/MG 210.883, com atuação em Poços de Caldas/MG e atendimento online para todo o Brasil."}}, {"@type": "Question", "name": "Posso enviar o contrato se eu já estiver negociando com o vendedor?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O ideal é enviar a minuta antes da assinatura, para que os ajustes sugeridos possam ser levados à negociação. Se o contrato já foi assinado, fale conosco pelo WhatsApp para avaliarmos o caso."}}, {"@type": "Question", "name": "Qual a diferença entre a análise com relatório e o parecer?", "acceptedAnswer": {"@type": "Answer", "text": "O relatório apresenta o quadro de riscos e as recomendações de ajuste. O parecer é um documento formal e fundamentado, assinado pelo advogado, indicado quando você precisa apresentá-lo a terceiros, como banco, corretor ou a outra parte."}}, {"@type": "Question", "name": "O que é contratado?", "acceptedAnswer": {"@type": "Answer", "text": "É a prestação de serviço advocatício de análise do contrato, mediante contrato de honorários, com as condições, o escopo e a forma de pagamento descritos na proposta que você recebe antes de pagar."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://bentosilvafilho.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Análise de contrato de compra e venda", "item": "https://bentosilvafilho.com.br/analise-contrato-compra-venda/"}]}]</script>
 </head>
 <body>
@@ -139,15 +193,18 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 </div></header>
 <section class="hero"><div class="wrap hero-in">
   <div>
-    <div class="eyebrow">Compra e venda de imóvel · Atendimento 100% online</div>
-    <h1>Antes de assinar o contrato do imóvel, <em>saiba exatamente o que você está assinando.</em></h1>
-    <p class="lead">Envie a minuta e os documentos do imóvel pela internet e receba a análise de um advogado: o que está regular, o que oferece risco e o que precisa ser ajustado antes da sua assinatura. Sem sair de casa, sem fila e sem agendamento.</p>
-    <ul class="chips">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Entrega em 2 a 3 dias úteis após documentos completos e pagamento confirmado</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Relatório com quadro de riscos</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Advogado inscrito na OAB assina</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sigilo profissional</li>
-    </ul>
+    <div class="eyebrow">Análise de contrato de compra e venda · 100% online</div>
+    <h1>Seu contrato de imóvel analisado por advogado, <em>sem sair de casa.</em></h1>
+    <p class="lead">Envie a minuta e os documentos pela internet. Um advogado inscrito na OAB confere cada cláusula e você recebe o relatório pronto: o que está regular, o que oferece risco e o que ajustar antes de assinar.</p>
+    <ul class="pills"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Rápido</b><span>Entrega em 2 a 3 dias úteis após documentos completos e pagamento confirmado</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Fácil</b><span>Do cadastro ao relatório, tudo pelo celular ou computador</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Seguro</b><span>Advogado responsável, sigilo profissional e assinatura eletrônica</span></li></ul><div class="mock" aria-label="Exemplo ilustrativo de quadro de riscos">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="mock-h"><span>QUADRO DE RISCOS</span><i>exemplo ilustrativo</i></div>
+  <div class="mock-r"><em class="a">ALTO</em><span>Multa por desistência sem limite definido</span></div>
+  <div class="mock-r"><em class="m">MÉDIO</em><span>Prazo de escritura sem data certa</span></div>
+  <div class="mock-r"><em class="m">MÉDIO</em><span>Débitos de IPTU sem responsável indicado</span></div>
+  <div class="mock-r"><em class="b">REGULAR</em><span>Descrição do imóvel confere com a matrícula</span></div>
+  <div class="mock-f">Modelo meramente ilustrativo, sem relação com caso real.</div>
+</div>
   </div>
   <div class="form-card" id="cadastro">
     <h2>Comece agora</h2>
@@ -181,6 +238,33 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
   <div class="stat"><b>2 a 3</b><span>dias úteis para receber a análise</span><small>contados após documentos completos e pagamento confirmado</small></div>
   <div class="stat"><b>100%</b><span>online, do cadastro à entrega</span><small>sem deslocamento e sem agendamento</small></div>
   <div class="stat"><b>OAB</b><span>análise e assinatura de advogado inscrito</span><small>com sigilo profissional</small></div>
+</div></section>
+
+<section class="sec alt" id="exemplo"><div class="wrap">
+  <div class="eyebrow dk">Veja como funciona na prática</div>
+  <h2>Escolha o formato que <em>serve ao seu caso</em></h2>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="r">Relatório de análise</button><button role="tab" aria-selected="false" data-t="p">Parecer jurídico assinado</button></div>
+  <div class="demo">
+    <div id="tx-r"><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Quadro com os riscos do contrato, classificados por gravidade.</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sugestões objetivas de ajuste para levar à negociação.</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Leitura clara, sem juridiquês, para quem vai decidir.</li></ul><a class="wa-btn wa-md" href="#cadastro" style="background:linear-gradient(180deg,#D6B26A,#B48F45);color:#0E1B33">Quero a análise</a></div>
+    <div id="tx-p" hidden><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Documento formal e fundamentado, assinado pelo advogado.</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pode ser apresentado a corretor, banco e à outra parte.</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Indicado quando é preciso registrar a orientação jurídica.</li></ul><a class="wa-btn wa-md" href="#cadastro" style="background:linear-gradient(180deg,#D6B26A,#B48F45);color:#0E1B33">Quero o parecer</a></div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="eyebrow dk">Antes de começar</div>
+  <h2>Marque o que se aplica <em>ao seu negócio</em></h2>
+  <div class="check">
+    <div id="ck">
+      <label><input type="checkbox" value="O contrato foi redigido pelo corretor, pela imobiliária ou pela construtora: cláusulas de interesse da outra parte, comissão e multas."> O contrato veio do corretor, da imobiliária ou da construtora</label>
+      <label><input type="checkbox" value="Pagamento parcelado ao vendedor: sinal, correção das parcelas, garantias e consequências do atraso."> O pagamento será parcelado diretamente ao vendedor</label>
+      <label><input type="checkbox" value="Imóvel financiado ou com alienação fiduciária: necessidade de anuência do credor e regularidade da quitação."> O imóvel está financiado ou alienado a banco</label>
+      <label><input type="checkbox" value="Vendedor casado, herdeiro ou sócio: possível necessidade de anuência do cônjuge ou de outros titulares para a validade da venda."> O vendedor é casado, herdeiro ou sócio do imóvel</label>
+      <label><input type="checkbox" value="Imóvel na planta ou em construção: prazo de entrega, atraso, distrato e responsabilidade da incorporadora."> O imóvel é na planta ou em construção</label>
+      <label><input type="checkbox" value="Dúvida sobre a matrícula e as certidões: ônus, penhoras, hipoteca e débitos que acompanham o imóvel."> Tenho dúvida sobre matrícula, ônus ou dívidas do imóvel</label>
+    </div>
+    <div class="res"><h3>O que a análise vai conferir</h3><p class="none" id="none">Marque ao lado as situações do seu caso e veja os pontos que a análise examina.</p><ul id="outl"></ul><a class="wa-btn wa-md" href="#cadastro" style="background:linear-gradient(180deg,#D6B26A,#B48F45);color:#0E1B33">Começar meu cadastro</a></div>
+  </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -317,4 +401,20 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 })();
 </script>
 <script>document.querySelectorAll('[data-track]').forEach(function(a){a.addEventListener('click',function(){try{if(window.gtag)gtag('event','clique_whatsapp',{local:a.getAttribute('data-track'),pagina:'analise-contrato'});}catch(e){}});});</script>
+<div class="sticky" id="stk"><a class="wa-btn wa-sticky" href="#cadastro" style="background:linear-gradient(180deg,#D6B26A,#B48F45);color:#0E1B33">Começar agora</a></div>
+<script>
+(function(){
+  var R={r:{t:'Relatório de análise',rows:[['a','Multa por desistência sem limite','Sugestão: limitar o percentual e prever hipóteses de devolução.'],['m','Prazo de escritura indefinido','Sugestão: fixar data e consequência do atraso.'],['b','Identificação do imóvel','Descrição confere com a matrícula.']]},p:{t:'Parecer jurídico',rows:[['a','Fundamento: arras e multa','Análise da cláusula à luz do Código Civil e da jurisprudência aplicável.'],['m','Conclusão e recomendações','Orientação final, assinada pelo advogado responsável.'],['b','Documentos examinados','Lista do que foi analisado e das ressalvas.']]}};
+  function sheet(k){var d=R[k];document.getElementById('sheet').innerHTML='<div class="tag">Exemplo ilustrativo</div><h3>'+d.t+'</h3>'+d.rows.map(function(r){return '<div class="row"><em class="'+r[0]+'">'+(r[0]=='a'?'ALTO':r[0]=='m'?'MÉDIO':'REGULAR')+'</em><div><b>'+r[1]+'</b><br>'+r[2]+'</div></div>';}).join('')+'<small>Modelo meramente ilustrativo, sem relação com caso real.</small>';}
+  sheet('r');
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b);});var k=b.dataset.t;document.getElementById('tx-r').hidden=k!=='r';document.getElementById('tx-p').hidden=k!=='p';sheet(k);try{if(window.gtag)gtag('event','aba_formato',{formato:k});}catch(e){}});});
+  var ck=document.getElementById('ck');
+  function upd(){var on=[].slice.call(ck.querySelectorAll('input:checked')).map(function(i){return i.value;});document.getElementById('outl').innerHTML=on.map(function(t){return '<li>'+t+'</li>';}).join('');document.getElementById('none').style.display=on.length?'none':'block';}
+  ck.addEventListener('change',upd);
+  var st=document.getElementById('stk'),f=document.getElementById('cadastro');
+  function sc(){var r=f.getBoundingClientRect();var vis=r.top<window.innerHeight*.8&&r.bottom>0;st.classList.toggle('on',window.scrollY>500&&!vis);}
+  window.addEventListener('scroll',sc,{passive:true});sc();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.hip,.stat,.steps li,.cmp-c,.warn,.serio,.trust div').forEach(function(el){el.classList.add('rv');io.observe(el);});}
+})();
+</script>
 </body></html>
