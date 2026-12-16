@@ -124,6 +124,7 @@ def page(p):
 
 <footer class="foot"><div class="wrap">
   <p>Conteúdo de caráter informativo, que não substitui a análise individual de cada caso. Atendimento: {e(adv)}, {e(oab)} · <a href="../">Bento &amp; Silva Filho Advogados</a> · Poços de Caldas-MG · <a href="../politica-de-privacidade.html">Política de privacidade</a></p>
+  <p class="oab-id" style="flex-basis:100%;margin:10px 0 0;font-size:11.5px;line-height:1.5;color:#8E887B">Atuação em parceria dos advogados Paulo César Silva Filho, OAB/MG 210.883, titular de Paulo Cesar Filho Sociedade Individual de Advocacia (CNPJ 66.440.951/0001-90; registro OAB/MG nº 22.728), e Heloísa G. Bento Ferreira, OAB/MG 225.014 e OAB/SP 463.498.</p>
 </div></footer>
 
 <div class="sticky">{btn('wa-sticky pulse',p['cta'],'whatsapp_fixo')}</div>
