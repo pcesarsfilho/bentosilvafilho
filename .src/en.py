@@ -14,36 +14,58 @@ LP_SLUG = 'real-estate-lawyer-pocos-de-caldas'
 LP_PT_SLUG = 'advogado-imobiliario-pocos-de-caldas'
 PT_URL = '%s/%s/' % ('https://bentosilvafilho.com.br', LP_PT_SLUG)
 
+
+# ---------------------------------------------------------------- idiomas e URLs
+URLS = {
+ 'home': {'pt': '/', 'en': '/en/', 'es': '/es/'},
+ 'prop': {'pt': '/advogado-imobiliario-pocos-de-caldas/', 'en': '/en/real-estate-lawyer-pocos-de-caldas/', 'es': '/es/abogado-inmobiliario-pocos-de-caldas/'},
+ 'visa': {'pt': '/visto-de-investidor-e-cidadania-brasileira/', 'en': '/en/brazil-golden-visa-citizenship-lawyer/', 'es': '/es/visa-dorada-ciudadania-brasilena-abogado/'},
+}
+LANG_INFO = {'pt': ('PT', 'pt-BR', 'Ler esta página em português'), 'en': ('EN', 'en', 'Read this page in English'), 'es': ('ES', 'es', 'Leer esta página en español')}
+def langs_html(fam, cur):
+    out = []
+    for l in ('pt', 'en', 'es'):
+        lab, hl, aria = LANG_INFO[l]
+        if l == cur:
+            out.append('<span aria-current="true" lang="%s">%s</span>' % (hl, lab))
+        else:
+            out.append('<a href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>' % (URLS[fam][l], hl, hl, aria, lab))
+    return '<span class="langs" role="group" aria-label="Idioma / Language / Idioma">' + ''.join(out) + '</span>'
+def alts(fam):
+    L = [('pt-BR', SITE + URLS[fam]['pt']), ('en', SITE + URLS[fam]['en']), ('es', SITE + URLS[fam]['es']), ('x-default', SITE + URLS[fam]['pt'])]
+    return L
+
 pt = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 # ---------------------------------------------------------------- 1) index.html: botão de idioma e hreflang
 BP = 1240  # largura a partir da qual o menu completo cabe sem encostar na logo
 LANG_BLOCK = ('/*LANG*/.nav a{white-space:nowrap}'
-              '.nav .lang{border:1px solid rgba(201,165,90,.6);color:var(--gold);display:inline-flex;align-items:center;align-self:center;padding:9px 12px;line-height:1;border-radius:3px;font-size:11px;letter-spacing:.12em}'
-              '.nav .lang:hover,.nav .lang:focus-visible{background:rgba(201,165,90,.14);color:var(--gold)}'
-              '@media (max-width:%dpx){.nav .lang{display:inline-block;align-self:flex-start;margin-top:14px;padding:10px 16px;font-size:13px}}/*/LANG*/\n' % BP)
-GUIDE_LINK = ' · <a href="advogado-imobiliario-pocos-de-caldas/">Mudança para Poços de Caldas</a>'
+              '.nav .langs{display:inline-flex;align-items:stretch;align-self:center;border:1px solid rgba(201,165,90,.6);border-radius:3px;overflow:hidden;font-size:10.5px;letter-spacing:.1em;font-weight:500}'
+              '.nav .langs a,.nav .langs span{display:inline-flex;align-items:center;padding:8px 8px;line-height:1;color:var(--gold)}'
+              '.nav .langs a+a,.nav .langs a+span,.nav .langs span+a{border-left:1px solid rgba(201,165,90,.35)}'
+              '.nav .langs span[aria-current]{background:var(--gold);color:var(--navy-deep);font-weight:600}'
+              '.nav .langs a:hover,.nav .langs a:focus-visible{background:rgba(201,165,90,.16);color:var(--gold)}'
+              '@media (max-width:%dpx){.nav .langs{align-self:flex-start;margin-top:14px;font-size:13px}.nav .langs a,.nav .langs span{padding:10px 15px}}/*/LANG*/\n' % BP)
+GUIDE_LINK = ' · <a href="advogado-imobiliario-pocos-de-caldas/">Mudança para Poços de Caldas</a> · <a href="visto-de-investidor-e-cidadania-brasileira/">Cidadania e visto de investidor</a>'
 def patch_pt(s):
-    if 'hreflang="en"' not in s:
-        s = s.replace('<link rel="canonical" href="https://bentosilvafilho.com.br/">',
-                      '<link rel="canonical" href="https://bentosilvafilho.com.br/">\n'
-                      '<link rel="alternate" hreflang="pt-BR" href="https://bentosilvafilho.com.br/">\n'
-                      '<link rel="alternate" hreflang="en" href="https://bentosilvafilho.com.br/en/">\n'
-                      '<link rel="alternate" hreflang="x-default" href="https://bentosilvafilho.com.br/">', 1)
+    s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', s)
+    s = s.replace('<link rel="canonical" href="https://bentosilvafilho.com.br/">',
+                  '<link rel="canonical" href="https://bentosilvafilho.com.br/">\n' + ''.join('<link rel="alternate" hreflang="%s" href="%s">\n' % x for x in alts('home')).rstrip('\n'), 1)
     # bloco de CSS do idioma (substitui versões anteriores)
     s = re.sub(r'/\*LANG\*/.*?/\*/LANG\*/\n', '', s, flags=re.S)
     s = re.sub(r'^\.nav a\{white-space:nowrap\}.*?\n(?=\.nav-li\{display:inline-flex)', '', s, flags=re.S | re.M)
     s = s.replace('.nav-li{display:inline-flex', LANG_BLOCK + '.nav-li{display:inline-flex', 1)
     # ponto de quebra do menu
     s = s.replace('@media (max-width:860px){', '@media (max-width:%dpx){' % BP, 1)
-    s = re.sub(r'@media \(min-width:\d+px\)\{\.nav-li span\{display:none\}\.nav\{[^}]*\}\}', '@media (min-width:%dpx){.nav-li span{display:none}.nav{gap:18px;font-size:11.5px;letter-spacing:.12em}}' % (BP + 1), s)
+    s = re.sub(r'@media \(min-width:\d+px\)\{\.nav-li span\{display:none\}\.nav\{[^}]*\}\}', '@media (min-width:%dpx){.nav-li span{display:none}.nav{gap:14px;font-size:11.5px;letter-spacing:.12em}}' % (BP + 1), s)
     s = re.sub(r'@media \(max-width:1060px\) and \(min-width:861px\)\{\.nav\{gap:18px;font-size:11px\}\}\n', '', s)
-    # botão de idioma sempre depois do LinkedIn
-    s = re.sub(r'      <a href="en/" class="lang".*?</a>\n', '', s)
+    # seletor de idioma sempre depois do LinkedIn
+    s = re.sub(r'\n      <a href="en/" class="lang".*?</a>', '', s)
+    s = re.sub(r'\n      <span class="langs"[^\n]*', '', s)
     li_end = s.index('</a>', s.index('class="nav-li"')) + 4
-    s = s[:li_end] + '\n      <a href="en/" class="lang" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>' + s[li_end:]
-    if 'advogado-imobiliario-pocos-de-caldas' not in s:
-        s = s.replace('<a href="compra-de-imovel/">Compra de imóvel</a>', '<a href="compra-de-imovel/">Compra de imóvel</a>' + GUIDE_LINK, 1)
+    s = s[:li_end] + '\n      ' + langs_html('home', 'pt') + s[li_end:]
+    s = re.sub(r' · <a href="advogado-imobiliario-pocos-de-caldas/">.*?</a>(?: · <a href="visto-de-investidor-e-cidadania-brasileira/">.*?</a>)?', '', s)
+    s = s.replace('<a href="compra-de-imovel/">Compra de imóvel</a>', '<a href="compra-de-imovel/">Compra de imóvel</a>' + GUIDE_LINK, 1)
     return s
 pt2 = patch_pt(pt)
 if pt2 != pt:
@@ -143,11 +165,14 @@ LD_ORG = {
 import json
 def ld(o): return '<script type="application/ld+json">\n' + json.dumps(o, ensure_ascii=False, indent=1) + '\n</script>\n'
 
-def header(nav_items, lang_href, lang_label_pt=True, pt=False):
+HDR_T = {
+ 'pt': dict(skip='Pular para o conteúdo', home='/', homelbl='Bento &amp; Silva Filho Advogados, início', menu='Abrir menu', navlbl='Menu principal', li='LinkedIn do escritório'),
+ 'en': dict(skip='Skip to content', home='/en/', homelbl='Bento &amp; Silva Filho Advogados, home', menu='Open menu', navlbl='Main menu', li='Firm LinkedIn page'),
+ 'es': dict(skip='Saltar al contenido', home='/es/', homelbl='Bento &amp; Silva Filho Advogados, inicio', menu='Abrir menú', navlbl='Menú principal', li='LinkedIn del despacho'),
+}
+def header(nav_items, fam, lang):
     nav = '\n'.join('      <a href="%s"%s>%s</a>' % (h, ' class="cta"' if c else '', t) for h, t, c in nav_items)
-    T = dict(skip='Pular para o conteúdo', home='/', homelbl='Bento &amp; Silva Filho Advogados, início', menu='Abrir menu', navlbl='Menu principal', li='LinkedIn do escritório',
-             lang=('EN', 'en', 'en', 'Read this page in English')) if pt else dict(skip='Skip to content', home='/en/', homelbl='Bento &amp; Silva Filho Advogados, home', menu='Open menu', navlbl='Main menu', li='Firm LinkedIn page',
-             lang=('PT', 'pt-BR', 'pt-BR', 'Ler esta página em português'))
+    T = HDR_T[lang]
     return f'''<a class="skip" href="#main">{T['skip']}</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="site-header">
@@ -160,7 +185,7 @@ def header(nav_items, lang_href, lang_label_pt=True, pt=False):
     <nav class="nav" id="menu" aria-label="{T['navlbl']}">
 {nav}
       <a href="https://www.linkedin.com/company/bentosilvafilhoadv/" class="nav-li" target="_blank" rel="noopener" aria-label="{T['li']}">{LI_SVG}<span>LINKEDIN</span></a>
-      <a href="{lang_href}" class="lang" hreflang="{T['lang'][1]}" lang="{T['lang'][2]}" aria-label="{T['lang'][3]}">{T['lang'][0]}</a>
+      {langs_html(fam, lang)}
     </nav>
   </div>
 </header>
@@ -301,7 +326,7 @@ def build_home():
   <div class="wrap">
     <div>
       <h2>Relocating to Poços de Caldas? <em>Start with the contract.</em></h2>
-      <p>For professionals and families moving to the region for mining, rare earths, energy and industrial projects: review of lease and purchase contracts, with a written report in English.</p>
+      <p>For professionals and families moving to the region for mining, rare earths, energy and industrial projects: review of lease and purchase contracts, with a written report in English. Considering residence through investment or Brazilian citizenship? <a href="/en/brazil-golden-visa-citizenship-lawyer/">Read our guide</a>.</p>
     </div>
     <a class="btn btn-gold" href="/en/{LP_SLUG}/" data-track="lp_en_faixa">Read the newcomer's property guide</a>
   </div>
@@ -357,8 +382,8 @@ def build_home():
     nav = [('#attorneys-x', '', False)]
     nav_items = [('#about', 'ABOUT', False), ('#practice', 'PRACTICE', False), ('/en/%s/' % LP_SLUG, 'PROPERTY', False),
                  ('#reviews', 'REVIEWS', False), ('#attorneys', 'ATTORNEYS', False), ('#contact', 'CONTACT', True)]
-    s = s.replace('@HEADER@', header(nav_items, '/'))
-    s = s.replace('@FOOTER@', footer('Guide: <a href="/en/%s/">Renting or buying property in Poços de Caldas</a>' % LP_SLUG))
+    s = s.replace('@HEADER@', header(nav_items, 'home', 'en'))
+    s = s.replace('@FOOTER@', footer('Guides: <a href="/en/%s/">Renting or buying property in Poços de Caldas</a> · <a href="/en/brazil-golden-visa-citizenship-lawyer/">Residence by investment and Brazilian citizenship</a>' % LP_SLUG))
     s = s.replace('@FAB@', fab(EN_MSG))
     s = s.replace('@CONTACT@', contact_section('We serve clients at our office in Poços de Caldas, Minas Gerais, and online. Send us a WhatsApp message or an e-mail briefly describing your situation, in English or Portuguese, and we will get back to you to schedule a time.').replace('@MSG@', EN_MSG))
     s = s.replace('<section id="escritorio" class="section">', '<section id="about" class="section">')
@@ -368,7 +393,7 @@ def build_home():
     title = 'Law Firm in Poços de Caldas, Brazil | Bento & Silva Filho Advogados'
     desc = ('Brazilian law firm in Poços de Caldas, Minas Gerais. Legal support in English for foreign professionals and families: '
             'real estate and lease contracts, consumer, family and succession, and labor law.')
-    hd = head(title, desc, SITE + '/en/', alts_list=[('pt-BR', SITE + '/'), ('en', SITE + '/en/'), ('x-default', SITE + '/')], extra_ld=ld(LD_ORG))
+    hd = head(title, desc, SITE + '/en/', alts_list=alts('home'), extra_ld=ld(LD_ORG))
     s = hd + '<body>\n' + s
     return s
 
@@ -387,7 +412,7 @@ FAQ = [
  ('I am still abroad. Can everything be done remotely?',
   'Much of it, yes: we receive documents by e-mail or WhatsApp and hold calls online. Some steps, such as signing a public deed or registering the property, may require you or an attorney-in-fact in Brazil. A power of attorney signed abroad generally needs an apostille and a sworn translation. We explain the options for your case.'),
  ('Do you help with visas and residence permits?',
-  'No. Immigration and visa applications are outside our practice. We can point you to specialists. We also do not provide tax or accounting advice. We practice Brazilian law, mainly in real estate, civil, consumer, family and succession, and labor matters.'),
+  'Yes. We assist with visas and residence authorizations, including residence by investment and Brazilian naturalization, which are covered on <a href="/en/brazil-golden-visa-citizenship-lawyer/">our dedicated page</a>. We do not provide tax or accounting advice.'),
  ('How are fees set?',
   'We confirm the scope of work and the fee in writing before starting, and no work begins without your approval. Send us the contract or documents you have and we will tell you what is needed.'),
 ]
@@ -398,23 +423,22 @@ def build_landing():
     desc = ('Moving to Poços de Caldas for mining, rare earths or industrial projects? Brazilian attorneys review your lease or purchase contract '
             'and explain it in English, with a clear written report.')
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
-              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in FAQ]}
     crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Bento & Silva Filho Advogados", "item": SITE + "/en/"},
         {"@type": "ListItem", "position": 2, "name": "Real estate lawyer in Poços de Caldas", "item": url}]}
     org = dict(LD_ORG); org['url'] = url
     org['knowsAbout'] = ["Real estate law", "Lease agreements", "Purchase and sale of property", "Property due diligence", "Condominium law", "Consumer law", "Labor law", "Family and succession law"]
-    hd = head(title, desc, url, alts_list=[('pt-BR', PT_URL), ('en', url), ('x-default', url)], extra_ld=ld(org) + ld(crumb_ld) + ld(faq_ld))
+    hd = head(title, desc, url, alts_list=alts('prop'), extra_ld=ld(org) + ld(crumb_ld) + ld(faq_ld))
     nav_items = [('#risks', 'WHY IT MATTERS', False), ('#services', 'SERVICES', False), ('#process', 'HOW IT WORKS', False),
                  ('#faq', 'FAQ', False), ('/en/', 'THE FIRM', False), ('#contact', 'CONTACT', True)]
-    hdr = header(nav_items, '/%s/' % LP_PT_SLUG)
-    faq_html = '\n'.join('      <details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), html.escape(a)) for q, a in FAQ)
+    hdr = header(nav_items, 'prop', 'en')
+    faq_html = '\n'.join('      <details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), a if '<a ' in a else html.escape(a)) for q, a in FAQ)
     wa_btn = lambda label, track: f'<a class="btn btn-gold" href="{WA}?text={LP_MSG}" data-track="{track}">{WA_SVG} {label}</a>'
     body = f'''<main id="main">
 <section id="top" class="hero on-dark">
   <div class="wrap">
     <div class="stack" style="gap:24px">
-      <div class="crumbs"><a href="/en/">Bento &amp; Silva Filho Advogados</a> · Real estate law</div>
       <div class="eyebrow">Real estate law · Poços de Caldas, Minas Gerais, Brazil</div>
       <h1>Renting or buying property in Poços de Caldas? <em>Understand the contract before you sign.</em></h1>
       <p>Legal support in English for foreign professionals, engineers, executives and families relocating to Poços de Caldas, including those joining mining, rare earths, energy and industrial projects in the region. Brazilian attorneys review your lease or purchase contract and explain it in a clear written report in English.</p>
@@ -493,7 +517,7 @@ def build_landing():
         </ul>
       </div>
     </div>
-    <p class="scope">Scope: we practice Brazilian law. We do not handle visa or residence-permit applications, and we do not give tax or accounting advice. The Portuguese contract is the document that governs; our English report is an explanation of it, not an official or sworn translation.</p>
+    <p class="scope">Scope: we practice Brazilian law. We do not give tax or accounting advice. For visas, residence by investment and naturalization, see <a href="/en/brazil-golden-visa-citizenship-lawyer/">our dedicated page</a>. The Portuguese contract is the document that governs; our English report is an explanation of it, not an official or sworn translation.</p>
   </div>
 </section>
 
@@ -522,7 +546,7 @@ def build_landing():
 {contact_section('Send us a WhatsApp message or an e-mail with your contract or a short description of your situation, in English or Portuguese. We will reply with what we need and how we can help.').replace('@MSG@', LP_MSG)}
 </main>
 '''
-    foot = footer('Learn more about the firm: <a href="/en/">Bento &amp; Silva Filho Advogados</a>')
+    foot = footer('Learn more about the firm: <a href="/en/">Bento &amp; Silva Filho Advogados</a> · <a href="/en/brazil-golden-visa-citizenship-lawyer/">Residence by investment and Brazilian citizenship</a>')
     return hd + '<body>\n' + hdr + body + foot + fab(LP_MSG) + COMMON_JS + '</body>\n</html>\n'
 
 
@@ -539,7 +563,7 @@ FAQ_PT = [
  ('Posso resolver tudo à distância?',
   'Boa parte, sim: recebemos os documentos por e-mail ou WhatsApp e atendemos por videochamada ou mensagem. Alguns atos, como assinar a escritura ou registrar o imóvel, podem exigir a sua presença ou a de um procurador no Brasil. Procuração assinada no exterior geralmente precisa de apostila e tradução juramentada. Explicamos as opções para o seu caso.'),
  ('Vocês cuidam de visto e autorização de residência?',
-  'Não. Imigração e vistos estão fora da nossa atuação, mas podemos indicar especialistas. Também não fazemos consultoria tributária ou contábil. Atuamos em direito imobiliário, civil, do consumidor, de família e sucessões e trabalhista.'),
+  'Sim. Atuamos em pedidos de visto e de autorização de residência, inclusive residência por investimento e naturalização brasileira, que estão na <a href="/visto-de-investidor-e-cidadania-brasileira/">nossa página específica</a>. Não fazemos consultoria tributária ou contábil.'),
  ('Como são definidos os honorários?',
   'Confirmamos por escrito o escopo do trabalho e o valor antes de começar, e nada é iniciado sem a sua aprovação. Envie o contrato ou os documentos que você tem e dizemos o que é necessário.'),
 ]
@@ -583,17 +607,16 @@ def build_landing_pt():
     org = dict(LD_ORG); org['url'] = url; org['availableLanguage'] = ["pt-BR", "en"]
     org['areaServed'] = [{"@type": "City", "name": "Poços de Caldas"}, {"@type": "Country", "name": "Brasil"}]
     org['knowsAbout'] = ["Direito imobiliário", "Contratos de locação", "Compra e venda de imóveis", "Análise de documentação imobiliária", "Condomínios"]
-    hd = head(title, desc, url, alts_list=[('pt-BR', url), ('en', en_url), ('x-default', url)], extra_ld=ld(org) + ld(crumb_ld) + ld(faq_ld), lang='pt-BR', locale='pt_BR')
+    hd = head(title, desc, url, alts_list=alts('prop'), extra_ld=ld(org) + ld(crumb_ld) + ld(faq_ld), lang='pt-BR', locale='pt_BR')
     nav_items = [('#importa', 'POR QUE IMPORTA', False), ('#servicos', 'SERVIÇOS', False), ('#como-funciona', 'COMO FUNCIONA', False),
                  ('#duvidas', 'DÚVIDAS', False), ('/', 'O ESCRITÓRIO', False), ('#contato', 'CONTATO', True)]
-    hdr = header(nav_items, '/en/%s/' % LP_SLUG, pt=True)
+    hdr = header(nav_items, 'prop', 'pt')
     faq_html = '\n'.join('      <details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), a if '<a ' in a else html.escape(a)) for q, a in FAQ_PT)
     wa = lambda label, track: f'<a class="btn btn-gold" href="{WA}?text={LP_PT_MSG}" data-track="{track}">{WA_SVG} {label}</a>'
     body = f'''<main id="main">
 <section id="top" class="hero on-dark">
   <div class="wrap">
     <div class="stack" style="gap:24px">
-      <div class="crumbs"><a href="/">Bento &amp; Silva Filho Advogados</a> · Direito imobiliário</div>
       <div class="eyebrow">Direito imobiliário · Poços de Caldas-MG · Atendimento on-line e presencial</div>
       <h1>Vai morar em Poços de Caldas? <em>Entenda o contrato antes de assinar.</em></h1>
       <p>Apoio jurídico para profissionais, famílias e empresas que estão se mudando para Poços de Caldas, inclusive para atuar em projetos de mineração, terras raras, energia e indústria na região, vindos de outros estados ou do exterior. Advogados analisam o seu contrato de aluguel ou de compra do imóvel e explicam tudo em um relatório escrito, claro e objetivo.</p>
@@ -673,7 +696,7 @@ def build_landing_pt():
         </ul>
       </div>
     </div>
-    <p class="scope">Atuação: direito brasileiro. Não cuidamos de pedidos de visto ou de autorização de residência, nem prestamos consultoria tributária ou contábil. O relatório é uma análise jurídica do contrato e não substitui a avaliação de cada caso concreto.</p>
+    <p class="scope">Atuação: direito brasileiro. Não prestamos consultoria tributária ou contábil. Para vistos, residência por investimento e naturalização, veja <a href="/visto-de-investidor-e-cidadania-brasileira/">a página específica</a>. O relatório é uma análise jurídica do contrato e não substitui a avaliação de cada caso concreto.</p>
   </div>
 </section>
 
@@ -730,4 +753,5 @@ for u in (SITE + '/en/', '%s/en/%s/' % (SITE, LP_SLUG), PT_URL):
     if u not in sm:
         sm = sm.replace('</urlset>', '<url><loc>%s</loc></url>\n</urlset>' % u)
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
+exec(compile(open(os.path.join(ROOT, '.src', 'multi.py'), encoding='utf-8').read(), 'multi.py', 'exec'))
 print('ok')
