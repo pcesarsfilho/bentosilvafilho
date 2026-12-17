@@ -29,8 +29,11 @@
     if(document.getElementById('ck'))return;
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     var d=document.createElement('div');d.className='ck';d.id='ck';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','ck-t');d.setAttribute('aria-describedby','ck-d');
-    d.innerHTML='<h2 id="ck-t">Cookies e privacidade</h2><p id="ck-d">Usamos apenas o armazenamento necessário para o site funcionar. Com a sua autorização, também usamos cookies de medição de audiência e de anúncios do Google, para entender como o site é usado. Você pode mudar a escolha a qualquer momento. Saiba mais na <a href="'+base+'politica-de-privacidade.html#cookies">Política de privacidade</a>.</p>'
-      +'<div class="b"><button type="button" id="ck-sim">Aceitar cookies</button><button type="button" id="ck-nao">Recusar cookies que não são necessários</button></div>';
+    var EN_CK=/^en/i.test(document.documentElement.lang||'');
+    if(EN_CK){d.innerHTML='<h2 id="ck-t">Cookies and privacy</h2><p id="ck-d">We only use the storage necessary for the site to work. With your permission, we also use Google audience measurement and advertising cookies to understand how the site is used. You can change your choice at any time. Learn more in the <a href="'+base+'politica-de-privacidade.html#cookies">Privacy policy</a> (in Portuguese).</p>'
+      +'<div class="b"><button type="button" id="ck-sim">Accept cookies</button><button type="button" id="ck-nao">Decline non-essential cookies</button></div>';}
+    else{d.innerHTML='<h2 id="ck-t">Cookies e privacidade</h2><p id="ck-d">Usamos apenas o armazenamento necessário para o site funcionar. Com a sua autorização, também usamos cookies de medição de audiência e de anúncios do Google, para entender como o site é usado. Você pode mudar a escolha a qualquer momento. Saiba mais na <a href="'+base+'politica-de-privacidade.html#cookies">Política de privacidade</a>.</p>'
+      +'<div class="b"><button type="button" id="ck-sim">Aceitar cookies</button><button type="button" id="ck-nao">Recusar cookies que não são necessários</button></div>';}
     document.body.appendChild(d);document.body.classList.add('ck-aberto');
     requestAnimationFrame(function(){d.classList.add('on');});
     function fechar(v){gravar(v);d.classList.remove('on');document.body.classList.remove('ck-aberto');setTimeout(function(){d.remove();},400);if(v==='sim')carregar();}
