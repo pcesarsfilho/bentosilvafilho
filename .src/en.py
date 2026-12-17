@@ -11,14 +11,18 @@ PT_MSG = 'Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20a
 EN_MSG = 'Hello%2C%20I%20found%20your%20website%20and%20would%20like%20to%20book%20a%20consultation.'
 LP_MSG = 'Hello%2C%20I%20am%20relocating%20to%20Po%C3%A7os%20de%20Caldas%20and%20would%20like%20help%20reviewing%20a%20property%20contract.'
 LP_SLUG = 'real-estate-lawyer-pocos-de-caldas'
+LP_PT_SLUG = 'advogado-imobiliario-pocos-de-caldas'
+PT_URL = '%s/%s/' % ('https://bentosilvafilho.com.br', LP_PT_SLUG)
 
 pt = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 # ---------------------------------------------------------------- 1) index.html: botão de idioma e hreflang
-LANG_CSS = ('.nav a{white-space:nowrap}@media (min-width:861px) and (max-width:1000px){.site-header .nav{gap:10px;font-size:10px;letter-spacing:.04em}.site-header .brand span{font-size:16px}.site-header .brand img{width:36px;height:36px}}@media (min-width:861px) and (max-width:1320px){.nav{gap:16px;letter-spacing:.1em}.nav .lang{padding:8px 10px}}'
-            '.nav .lang{border:1px solid rgba(201,165,90,.6);color:var(--gold);display:inline-flex;align-items:center;align-self:center;padding:9px 12px;line-height:1;border-radius:3px;font-size:11px;letter-spacing:.12em}'
-            '.nav .lang:hover,.nav .lang:focus-visible{background:rgba(201,165,90,.14);color:var(--gold)}'
-            '@media (max-width:860px){.nav .lang{display:inline-block;align-self:flex-start;margin-top:14px;padding:10px 16px;font-size:13px}}\n')
+BP = 1240  # largura a partir da qual o menu completo cabe sem encostar na logo
+LANG_BLOCK = ('/*LANG*/.nav a{white-space:nowrap}'
+              '.nav .lang{border:1px solid rgba(201,165,90,.6);color:var(--gold);display:inline-flex;align-items:center;align-self:center;padding:9px 12px;line-height:1;border-radius:3px;font-size:11px;letter-spacing:.12em}'
+              '.nav .lang:hover,.nav .lang:focus-visible{background:rgba(201,165,90,.14);color:var(--gold)}'
+              '@media (max-width:%dpx){.nav .lang{display:inline-block;align-self:flex-start;margin-top:14px;padding:10px 16px;font-size:13px}}/*/LANG*/\n' % BP)
+GUIDE_LINK = ' · <a href="advogado-imobiliario-pocos-de-caldas/">Mudança para Poços de Caldas</a>'
 def patch_pt(s):
     if 'hreflang="en"' not in s:
         s = s.replace('<link rel="canonical" href="https://bentosilvafilho.com.br/">',
@@ -26,12 +30,20 @@ def patch_pt(s):
                       '<link rel="alternate" hreflang="pt-BR" href="https://bentosilvafilho.com.br/">\n'
                       '<link rel="alternate" hreflang="en" href="https://bentosilvafilho.com.br/en/">\n'
                       '<link rel="alternate" hreflang="x-default" href="https://bentosilvafilho.com.br/">', 1)
-    if '.nav .lang{' not in s:
-        s = s.replace('.nav-li{display:inline-flex', LANG_CSS + '.nav-li{display:inline-flex', 1)
-    if 'class="lang"' not in s:
-        s = s.replace('      <a href="#contato" class="cta">CONTATO</a>\n',
-                      '      <a href="#contato" class="cta">CONTATO</a>\n'
-                      '      <a href="en/" class="lang" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>\n', 1)
+    # bloco de CSS do idioma (substitui versões anteriores)
+    s = re.sub(r'/\*LANG\*/.*?/\*/LANG\*/\n', '', s, flags=re.S)
+    s = re.sub(r'^\.nav a\{white-space:nowrap\}.*?\n(?=\.nav-li\{display:inline-flex)', '', s, flags=re.S | re.M)
+    s = s.replace('.nav-li{display:inline-flex', LANG_BLOCK + '.nav-li{display:inline-flex', 1)
+    # ponto de quebra do menu
+    s = s.replace('@media (max-width:860px){', '@media (max-width:%dpx){' % BP, 1)
+    s = re.sub(r'@media \(min-width:\d+px\)\{\.nav-li span\{display:none\}\.nav\{[^}]*\}\}', '@media (min-width:%dpx){.nav-li span{display:none}.nav{gap:18px;font-size:11.5px;letter-spacing:.12em}}' % (BP + 1), s)
+    s = re.sub(r'@media \(max-width:1060px\) and \(min-width:861px\)\{\.nav\{gap:18px;font-size:11px\}\}\n', '', s)
+    # botão de idioma sempre depois do LinkedIn
+    s = re.sub(r'      <a href="en/" class="lang".*?</a>\n', '', s)
+    li_end = s.index('</a>', s.index('class="nav-li"')) + 4
+    s = s[:li_end] + '\n      <a href="en/" class="lang" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>' + s[li_end:]
+    if 'advogado-imobiliario-pocos-de-caldas' not in s:
+        s = s.replace('<a href="compra-de-imovel/">Compra de imóvel</a>', '<a href="compra-de-imovel/">Compra de imóvel</a>' + GUIDE_LINK, 1)
     return s
 pt2 = patch_pt(pt)
 if pt2 != pt:
@@ -47,12 +59,7 @@ LI_SVG = re.search(r'class="nav-li".*?(<svg.*?</svg>)', pt, re.S).group(1)
 FAB = re.search(r'(<div class="fab" id="fab">.*?</div>)', pt, re.S).group(1)
 
 EXTRA_CSS = r'''
-@media (min-width:861px) and (max-width:1000px){.site-header .nav{gap:10px;font-size:10px;letter-spacing:.04em}.site-header .brand span{font-size:16px}.site-header .brand img{width:36px;height:36px}}
 /* Inglês: seletor de idioma e componentes da landing */
-.nav a{white-space:nowrap}
-.nav .lang{border:1px solid rgba(201,165,90,.6);color:var(--gold);display:inline-flex;align-items:center;align-self:center;padding:9px 12px;line-height:1;border-radius:3px;font-size:11px;letter-spacing:.12em}
-.nav .lang:hover,.nav .lang:focus-visible{background:rgba(201,165,90,.14);color:var(--gold)}
-@media (max-width:860px){.nav .lang{display:inline-block;align-self:flex-start;margin-top:14px;padding:10px 16px;font-size:13px}}
 .chips{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px}
 .chips li{font-size:.86rem;color:var(--muted);display:flex;align-items:center;gap:8px}
 .chips li::before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none}
@@ -91,13 +98,10 @@ LEGAL_EN = ('Partnership practice of attorneys Paulo César Silva Filho, OAB/MG 
             'Informational content only: it does not replace the individual analysis of each case and does not create an attorney-client relationship, '
             'which exists only after engagement is agreed in writing. OAB is the Brazilian Bar Association.')
 
-def head(title, desc, canonical, alt_pt=None, extra_ld='', og_img='/img/og.jpg'):
-    alts = ''
-    if alt_pt:
-        alts = ('<link rel="alternate" hreflang="pt-BR" href="%s">\n<link rel="alternate" hreflang="en" href="%s">\n'
-                '<link rel="alternate" hreflang="x-default" href="%s">\n') % (alt_pt, canonical, alt_pt)
+def head(title, desc, canonical, alts_list=None, extra_ld='', og_img='/img/og.jpg', lang='en', locale='en_US'):
+    alts = ''.join('<link rel="alternate" hreflang="%s" href="%s">\n' % (h, u) for h, u in (alts_list or []))
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -111,7 +115,7 @@ def head(title, desc, canonical, alt_pt=None, extra_ld='', og_img='/img/og.jpg')
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{locale}">
 <meta property="og:title" content="{html.escape(title, quote=True)}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{canonical}">
@@ -139,21 +143,24 @@ LD_ORG = {
 import json
 def ld(o): return '<script type="application/ld+json">\n' + json.dumps(o, ensure_ascii=False, indent=1) + '\n</script>\n'
 
-def header(nav_items, lang_href, lang_label_pt=True):
+def header(nav_items, lang_href, lang_label_pt=True, pt=False):
     nav = '\n'.join('      <a href="%s"%s>%s</a>' % (h, ' class="cta"' if c else '', t) for h, t, c in nav_items)
-    return f'''<a class="skip" href="#main">Skip to content</a>
+    T = dict(skip='Pular para o conteúdo', home='/', homelbl='Bento &amp; Silva Filho Advogados, início', menu='Abrir menu', navlbl='Menu principal', li='LinkedIn do escritório',
+             lang=('EN', 'en', 'en', 'Read this page in English')) if pt else dict(skip='Skip to content', home='/en/', homelbl='Bento &amp; Silva Filho Advogados, home', menu='Open menu', navlbl='Main menu', li='Firm LinkedIn page',
+             lang=('PT', 'pt-BR', 'pt-BR', 'Ler esta página em português'))
+    return f'''<a class="skip" href="#main">{T['skip']}</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/en/" aria-label="Bento &amp; Silva Filho Advogados, home">
+    <a class="brand" href="{T['home']}" aria-label="{T['homelbl']}">
       <img src="/img/monograma-128.png" alt="" width="44" height="44">
       <span>BENTO <em>&amp;</em> SILVA FILHO</span>
     </a>
-    {MENU_BTN.replace('Abrir menu','Open menu')}
-    <nav class="nav" id="menu" aria-label="Main menu">
+    {MENU_BTN.replace('Abrir menu', T['menu'])}
+    <nav class="nav" id="menu" aria-label="{T['navlbl']}">
 {nav}
-      <a href="https://www.linkedin.com/company/bentosilvafilhoadv/" class="nav-li" target="_blank" rel="noopener" aria-label="Firm LinkedIn page">{LI_SVG}<span>LINKEDIN</span></a>
-      <a href="{lang_href}" class="lang" hreflang="pt-BR" lang="pt-BR" aria-label="Ler esta página em português">PT</a>
+      <a href="https://www.linkedin.com/company/bentosilvafilhoadv/" class="nav-li" target="_blank" rel="noopener" aria-label="{T['li']}">{LI_SVG}<span>LINKEDIN</span></a>
+      <a href="{lang_href}" class="lang" hreflang="{T['lang'][1]}" lang="{T['lang'][2]}" aria-label="{T['lang'][3]}">{T['lang'][0]}</a>
     </nav>
   </div>
 </header>
@@ -361,7 +368,7 @@ def build_home():
     title = 'Law Firm in Poços de Caldas, Brazil | Bento & Silva Filho Advogados'
     desc = ('Brazilian law firm in Poços de Caldas, Minas Gerais. Legal support in English for foreign professionals and families: '
             'real estate and lease contracts, consumer, family and succession, and labor law.')
-    hd = head(title, desc, SITE + '/en/', alt_pt=SITE + '/', extra_ld=ld(LD_ORG))
+    hd = head(title, desc, SITE + '/en/', alts_list=[('pt-BR', SITE + '/'), ('en', SITE + '/en/'), ('x-default', SITE + '/')], extra_ld=ld(LD_ORG))
     s = hd + '<body>\n' + s
     return s
 
@@ -397,10 +404,10 @@ def build_landing():
         {"@type": "ListItem", "position": 2, "name": "Real estate lawyer in Poços de Caldas", "item": url}]}
     org = dict(LD_ORG); org['url'] = url
     org['knowsAbout'] = ["Real estate law", "Lease agreements", "Purchase and sale of property", "Property due diligence", "Condominium law", "Consumer law", "Labor law", "Family and succession law"]
-    hd = head(title, desc, url, extra_ld=ld(org) + ld(crumb_ld) + ld(faq_ld))
+    hd = head(title, desc, url, alts_list=[('pt-BR', PT_URL), ('en', url), ('x-default', url)], extra_ld=ld(org) + ld(crumb_ld) + ld(faq_ld))
     nav_items = [('#risks', 'WHY IT MATTERS', False), ('#services', 'SERVICES', False), ('#process', 'HOW IT WORKS', False),
                  ('#faq', 'FAQ', False), ('/en/', 'THE FIRM', False), ('#contact', 'CONTACT', True)]
-    hdr = header(nav_items, '/')
+    hdr = header(nav_items, '/%s/' % LP_PT_SLUG)
     faq_html = '\n'.join('      <details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), html.escape(a)) for q, a in FAQ)
     wa_btn = lambda label, track: f'<a class="btn btn-gold" href="{WA}?text={LP_MSG}" data-track="{track}">{WA_SVG} {label}</a>'
     body = f'''<main id="main">
@@ -518,6 +525,194 @@ def build_landing():
     foot = footer('Learn more about the firm: <a href="/en/">Bento &amp; Silva Filho Advogados</a>')
     return hd + '<body>\n' + hdr + body + foot + fab(LP_MSG) + COMMON_JS + '</body>\n</html>\n'
 
+
+# ---------------------------------------------------------------- 4) landing em português
+FAQ_PT = [
+ ('Preciso de algum documento especial para alugar ou comprar vindo de outro estado ou país?',
+  'Em geral, documento de identidade (para estrangeiros, o passaporte ou o documento de residência) e CPF. Para alugar, o locador costuma pedir também comprovante de renda e uma garantia. Para comprar, o vendedor e o imóvel têm de apresentar a documentação em ordem. Dizemos exatamente o que pedir antes de você assinar ou pagar qualquer valor.'),
+ ('Que garantia o locador pode exigir no aluguel?',
+  'Pela Lei do Inquilinato (Lei nº 8.245/1991), o locador de imóvel residencial pode exigir uma única modalidade de garantia: fiador, caução (em dinheiro, limitada a três meses de aluguel), seguro-fiança ou título de capitalização. Quem chega sem conhecidos na cidade costuma recorrer ao seguro-fiança ou à caução. Revisamos as condições, inclusive reajuste, multa e rescisão.'),
+ ('Quando me torno dono do imóvel que comprei?',
+  'Não é na assinatura nem no pagamento. A propriedade de imóvel se transfere com o registro do título no Cartório de Registro de Imóveis (Código Civil, art. 1.245), e a maioria das compras exige escritura pública (Código Civil, art. 108). Um compromisso de compra e venda, por si só, não torna você proprietário. Por isso conferimos a matrícula e os documentos do vendedor antes do pagamento.'),
+ ('Estrangeiros podem comprar imóvel no Brasil?',
+  'Sim. Pessoas e empresas estrangeiras podem, em regra, comprar imóveis urbanos, como apartamentos, casas e lotes na cidade, nas mesmas condições básicas dos brasileiros. A compra de imóvel rural por estrangeiros tem limites especiais (Lei nº 5.709/1971). Também é preciso ter CPF. Esta página também está disponível em inglês: <a href="/en/%s/">read this page in English</a>.' % LP_SLUG),
+ ('Posso resolver tudo à distância?',
+  'Boa parte, sim: recebemos os documentos por e-mail ou WhatsApp e atendemos por videochamada ou mensagem. Alguns atos, como assinar a escritura ou registrar o imóvel, podem exigir a sua presença ou a de um procurador no Brasil. Procuração assinada no exterior geralmente precisa de apostila e tradução juramentada. Explicamos as opções para o seu caso.'),
+ ('Vocês cuidam de visto e autorização de residência?',
+  'Não. Imigração e vistos estão fora da nossa atuação, mas podemos indicar especialistas. Também não fazemos consultoria tributária ou contábil. Atuamos em direito imobiliário, civil, do consumidor, de família e sucessões e trabalhista.'),
+ ('Como são definidos os honorários?',
+  'Confirmamos por escrito o escopo do trabalho e o valor antes de começar, e nada é iniciado sem a sua aprovação. Envie o contrato ou os documentos que você tem e dizemos o que é necessário.'),
+]
+LP_PT_MSG = 'Ol%C3%A1%2C%20vou%20me%20mudar%20para%20Po%C3%A7os%20de%20Caldas%20e%20gostaria%20de%20ajuda%20para%20analisar%20um%20contrato%20de%20im%C3%B3vel.'
+
+def contact_section_pt():
+    return f'''<section id="contato" class="section contact on-dark">
+  <div class="wrap">
+    <div class="stack" style="gap:16px">
+      <div class="eyebrow">Contato</div>
+      <h2>Envie o contrato ou <em>tire suas dúvidas.</em></h2>
+      <p>Envie uma mensagem pelo WhatsApp ou por e-mail com o contrato ou um breve resumo da sua situação. Respondemos com o que precisamos e com a forma de ajudar.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="{WA}?text={LP_PT_MSG}" data-track="whatsapp_contato">
+          {WA_SVG}
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="info">
+      <div><div class="label">WhatsApp</div><a href="https://wa.me/5535988056692" data-track="whatsapp_paulo">(35) 98805-6692</a> · Dr. Paulo César<br><a href="https://wa.me/5519982684698" data-track="whatsapp_heloisa">(19) 98268-4698</a> · Dr.ª Heloísa</div>
+      <div><div class="label">E-mail</div><a href="mailto:contato@bentosilvafilho.com.br" data-track="email">contato@bentosilvafilho.com.br</a></div>
+      <div><div class="label">Redes sociais</div><a href="https://www.instagram.com/bentosilvafilhoadv/" target="_blank" rel="noopener">Instagram @bentosilvafilhoadv</a><br><a href="https://www.facebook.com/bentosilvafilhoadv" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.linkedin.com/company/bentosilvafilhoadv/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><div class="label">Endereço</div>Av. Dr. David Benedito Ottoni, 645, sala 02<br>Jardim dos Estados · Poços de Caldas-MG<br><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+David+Benedito+Ottoni,+645,+Po%C3%A7os+de+Caldas+MG" target="_blank" rel="noopener" data-track="mapa">Ver no mapa</a></div>
+      <div><div class="label">Horário</div>Segunda a quinta, das 9h às 18h<br>Sexta, das 9h às 17h<br><small>Intervalo de almoço das 12h às 13h30</small></div>
+    </div>
+  </div>
+</section>'''
+
+def build_landing_pt():
+    url = PT_URL
+    en_url = '%s/en/%s/' % (SITE, LP_SLUG)
+    title = 'Advogado imobiliário em Poços de Caldas | Contrato de aluguel e compra de imóvel'
+    desc = ('Vai se mudar para Poços de Caldas por causa de projetos de mineração, terras raras, energia ou indústria? '
+            'Advogados revisam o contrato de aluguel ou de compra do seu imóvel antes da assinatura, com relatório escrito claro.')
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in FAQ_PT]}
+    crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Bento & Silva Filho Advogados", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Advogado imobiliário em Poços de Caldas", "item": url}]}
+    org = dict(LD_ORG); org['url'] = url; org['availableLanguage'] = ["pt-BR", "en"]
+    org['areaServed'] = [{"@type": "City", "name": "Poços de Caldas"}, {"@type": "Country", "name": "Brasil"}]
+    org['knowsAbout'] = ["Direito imobiliário", "Contratos de locação", "Compra e venda de imóveis", "Análise de documentação imobiliária", "Condomínios"]
+    hd = head(title, desc, url, alts_list=[('pt-BR', url), ('en', en_url), ('x-default', url)], extra_ld=ld(org) + ld(crumb_ld) + ld(faq_ld), lang='pt-BR', locale='pt_BR')
+    nav_items = [('#importa', 'POR QUE IMPORTA', False), ('#servicos', 'SERVIÇOS', False), ('#como-funciona', 'COMO FUNCIONA', False),
+                 ('#duvidas', 'DÚVIDAS', False), ('/', 'O ESCRITÓRIO', False), ('#contato', 'CONTATO', True)]
+    hdr = header(nav_items, '/en/%s/' % LP_SLUG, pt=True)
+    faq_html = '\n'.join('      <details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), a if '<a ' in a else html.escape(a)) for q, a in FAQ_PT)
+    wa = lambda label, track: f'<a class="btn btn-gold" href="{WA}?text={LP_PT_MSG}" data-track="{track}">{WA_SVG} {label}</a>'
+    body = f'''<main id="main">
+<section id="top" class="hero on-dark">
+  <div class="wrap">
+    <div class="stack" style="gap:24px">
+      <div class="crumbs"><a href="/">Bento &amp; Silva Filho Advogados</a> · Direito imobiliário</div>
+      <div class="eyebrow">Direito imobiliário · Poços de Caldas-MG · Atendimento on-line e presencial</div>
+      <h1>Vai morar em Poços de Caldas? <em>Entenda o contrato antes de assinar.</em></h1>
+      <p>Apoio jurídico para profissionais, famílias e empresas que estão se mudando para Poços de Caldas, inclusive para atuar em projetos de mineração, terras raras, energia e indústria na região, vindos de outros estados ou do exterior. Advogados analisam o seu contrato de aluguel ou de compra do imóvel e explicam tudo em um relatório escrito, claro e objetivo.</p>
+      <div class="btns">
+        {wa('Enviar meu contrato', 'lp_pt_hero')}
+        <a class="btn btn-line" href="#como-funciona">Como funciona</a>
+      </div>
+      <ul class="chips">
+        <li>Relatório escrito, em linguagem clara</li>
+        <li>Advogados inscritos na OAB</li>
+        <li>On-line ou presencial</li>
+        <li>Escopo e honorários confirmados por escrito antes de começar</li>
+      </ul>
+    </div>
+    <img class="mono" src="/img/monograma.png" alt="Monograma Bento &amp; Silva Filho" width="340" height="340">
+  </div>
+</section>
+
+<section id="importa" class="section">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">Por que importa</div>
+      <h2>Quem chega à cidade <em>assina rápido</em></h2>
+    </div>
+    <div class="cards3">
+      <div class="area"><h3>Pressa e contratos-padrão</h3><p>Quem se muda por causa de um novo trabalho costuma ter pouco tempo para escolher o imóvel e assina o contrato que a imobiliária ou o vendedor apresenta. Esses modelos têm cláusulas de multa, reajuste e rescisão que valem a pena revisar e negociar.</p></div>
+      <div class="area"><h3>Propriedade depende do registro</h3><p>Comprar imóvel não termina com a assinatura nem com o pagamento. A propriedade só passa com o registro do título no Cartório de Registro de Imóveis, e a maioria das compras exige escritura pública (Código Civil, arts. 1.245 e 108). Conferimos os documentos antes de você pagar.</p></div>
+      <div class="area"><h3>A locação tem lei própria</h3><p>O aluguel residencial segue a Lei nº 8.245/1991 (Lei do Inquilinato), que trata de garantias, caução, reajuste, rescisão e do que acontece se o imóvel for vendido durante o contrato. Conhecer as regras evita surpresas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="section areas">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">Serviços</div>
+      <h2>Como podemos <em>ajudar</em></h2>
+    </div>
+    <div class="grid-areas">
+      <div class="area"><h3>Análise de contrato de locação</h3><p>Aluguel residencial, moradia fornecida por empresa, garantia, caução, reajuste, multa e rescisão.</p></div>
+      <div class="area"><h3>Análise de contrato de compra e venda</h3><p>Compromisso de compra e venda, cronograma de pagamento, multas, escritura e financiamento, com sugestão de ajustes.</p></div>
+      <div class="area"><h3>Conferência da documentação do imóvel</h3><p>Matrícula, ônus, dívidas, situação condominial e fiscal e documentos do vendedor.</p></div>
+      <div class="area"><h3>Imóvel na planta e lançamentos</h3><p>Contratos com construtoras, atraso na entrega, cobranças extras e distrato.</p></div>
+      <div class="area"><h3>Condomínios</h3><p>Convenção, taxas, assembleias e conflitos com o condomínio ou vizinhos.</p></div>
+      <div class="area"><h3>Outras necessidades jurídicas</h3><p>Questões de consumo, contrato de trabalho, testamento e sucessões, e direito de família.</p></div>
+    </div>
+    <p class="scope">Para contratos de compra e venda, você também pode contratar a <a href="/analise-contrato-compra-venda/">análise on-line do contrato</a>, enviando os documentos pelo site.</p>
+  </div>
+</section>
+
+<section id="como-funciona" class="section">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Dos documentos a uma <em>resposta clara</em></h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Envie os documentos</h3><p>Por WhatsApp ou e-mail. Fotos legíveis são aceitas.</p></li>
+      <li><h3>Escopo e valor por escrito</h3><p>Dizemos o que é necessário e confirmamos o escopo e os honorários antes de qualquer trabalho.</p></li>
+      <li><h3>Relatório escrito</h3><p>Um advogado analisa os documentos e entrega relatório com quadro de riscos e ajustes sugeridos, em geral em 2 a 3 dias úteis após documentos completos e pagamento.</p></li>
+      <li><h3>Dúvidas e próximos passos</h3><p>Respondemos suas perguntas, apoiamos a negociação, se você quiser, e orientamos até a assinatura e o registro.</p></li>
+    </ol>
+    <div class="two">
+      <div class="plain">
+        <div class="eyebrow" style="margin-bottom:10px">Para quem é</div>
+        <p>Engenheiros, geólogos, executivos, consultores e equipes técnicas que vão trabalhar em projetos de mineração, terras raras, energia e indústria na região, suas famílias, e equipes de RH ou de mobilidade que querem uma explicação independente do contrato antes de o novo morador assinar.</p>
+        <p>Seja um aluguel para o primeiro ano, a compra da casa própria ou um investimento, o objetivo é o mesmo: que você saiba o que está assinando e o que fazer se algo der errado.</p>
+      </div>
+      <div class="box">
+        <h3>O que enviar</h3>
+        <ul>
+          <li>A minuta do contrato (PDF ou fotos legíveis)</li>
+          <li>Na compra: a matrícula do imóvel, se você tiver</li>
+          <li>Seus dados de identificação e o CPF</li>
+          <li>Dados do locador ou do vendedor e conversas com a imobiliária</li>
+          <li>Não sabe o que tem? Envie o que tiver e dizemos o que mais é preciso.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="scope">Atuação: direito brasileiro. Não cuidamos de pedidos de visto ou de autorização de residência, nem prestamos consultoria tributária ou contábil. O relatório é uma análise jurídica do contrato e não substitui a avaliação de cada caso concreto.</p>
+  </div>
+</section>
+
+<section class="cta-band on-dark">
+  <div class="wrap">
+    <div>
+      <h2>Tem um contrato para analisar? <em>Envie antes de assinar.</em></h2>
+      <p>Mande uma mensagem pelo WhatsApp ou por e-mail. Respondemos em horário comercial.</p>
+    </div>
+    {wa('Falar pelo WhatsApp', 'lp_pt_faixa')}
+  </div>
+</section>
+
+<section id="duvidas" class="section">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">Dúvidas</div>
+      <h2>Perguntas de quem <em>está chegando</em></h2>
+    </div>
+    <div class="faq">
+{faq_html}
+    </div>
+  </div>
+</section>
+
+{contact_section_pt()}
+</main>
+'''
+    foot = pt_footer()
+    f = FAB.replace(PT_MSG, LP_PT_MSG)
+    return hd + '<body>\n' + hdr + body + foot + f + '\n' + COMMON_JS_PT + '</body>\n</html>\n'
+
+def pt_footer():
+    f = re.search(r'<footer class="site-footer">.*?</footer>\n', pt, re.S).group(0)
+    f = re.sub(r'href="(?!https?:|#|mailto:|/)', 'href="/', f)
+    return f
+
+COMMON_JS_PT = COMMON_JS.replace("'Open menu'", "'Abrir menu'").replace("'Close menu'", "'Fechar menu'").replace("idioma:'en'", "idioma:'pt'")
+
 def write(path, txt):
     p = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -527,10 +722,11 @@ home = build_home()
 # a home em inglês usa o JS de depoimentos da home original; garante que o fim do HTML está completo
 write('en/index.html', home)
 write('en/%s/index.html' % LP_SLUG, build_landing())
+write('%s/index.html' % LP_PT_SLUG, build_landing_pt())
 
 # sitemap
 sm = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
-for u in (SITE + '/en/', '%s/en/%s/' % (SITE, LP_SLUG)):
+for u in (SITE + '/en/', '%s/en/%s/' % (SITE, LP_SLUG), PT_URL):
     if u not in sm:
         sm = sm.replace('</urlset>', '<url><loc>%s</loc></url>\n</urlset>' % u)
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

@@ -105,7 +105,7 @@ section{scroll-margin-top:72px}
 .nav .cta{color:var(--gold)}
 .menu-btn{display:none;background:none;border:1px solid rgba(201,165,90,.6);color:var(--gold);width:44px;height:44px;border-radius:4px;cursor:pointer;align-items:center;justify-content:center}
 .menu-btn svg{width:22px;height:22px}
-@media (max-width:860px){
+@media (max-width:1240px){
   .menu-btn{display:inline-flex}
   .nav{position:fixed;left:0;right:0;top:calc(68px + env(safe-area-inset-top,0px));background:var(--navy);flex-direction:column;gap:0;padding:8px var(--gutter) 24px;border-bottom:1px solid rgba(201,165,90,.35);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
   .nav a{padding:16px 0;font-size:14px;border-bottom:1px solid rgba(243,235,221,.08)}
@@ -196,10 +196,9 @@ section{scroll-margin-top:72px}
 .fab-menu a{background:var(--white);color:var(--navy);text-decoration:none;font-size:.85rem;font-weight:600;padding:12px 16px;border-radius:24px;border:1px solid var(--gold);box-shadow:0 6px 18px rgba(14,27,51,.18);white-space:nowrap}
 .fab-menu a span{font-weight:400;color:#666;margin-left:6px}
 
-.nav a{white-space:nowrap}@media (min-width:861px) and (max-width:1000px){.site-header .nav{gap:10px;font-size:10px;letter-spacing:.04em}.site-header .brand span{font-size:16px}.site-header .brand img{width:36px;height:36px}}@media (min-width:861px) and (max-width:1320px){.nav{gap:16px;letter-spacing:.1em}.nav .lang{padding:8px 10px}}.nav .lang{border:1px solid rgba(201,165,90,.6);color:var(--gold);display:inline-flex;align-items:center;align-self:center;padding:9px 12px;line-height:1;border-radius:3px;font-size:11px;letter-spacing:.12em}.nav .lang:hover,.nav .lang:focus-visible{background:rgba(201,165,90,.14);color:var(--gold)}@media (max-width:860px){.nav .lang{display:inline-block;align-self:flex-start;margin-top:14px;padding:10px 16px;font-size:13px}}
+/*LANG*/.nav a{white-space:nowrap}.nav .lang{border:1px solid rgba(201,165,90,.6);color:var(--gold);display:inline-flex;align-items:center;align-self:center;padding:9px 12px;line-height:1;border-radius:3px;font-size:11px;letter-spacing:.12em}.nav .lang:hover,.nav .lang:focus-visible{background:rgba(201,165,90,.14);color:var(--gold)}@media (max-width:1240px){.nav .lang{display:inline-block;align-self:flex-start;margin-top:14px;padding:10px 16px;font-size:13px}}/*/LANG*/
 .nav-li{display:inline-flex;align-items:center;gap:8px}.nav-li svg{width:17px;height:17px}
-@media (min-width:861px){.nav-li span{display:none}.nav{gap:26px}}
-@media (max-width:1060px) and (min-width:861px){.nav{gap:18px;font-size:11px}}
+@media (min-width:1241px){.nav-li span{display:none}.nav{gap:18px;font-size:11.5px;letter-spacing:.12em}}
 
 /* Depoimentos (avaliações do Google) */
 .reviews{background:var(--navy-deep);color:var(--cream);position:relative;overflow:hidden;border-top:1px solid rgba(201,165,90,.35)}
@@ -286,12 +285,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .anim .gallery img.in:hover,.anim .person.in img:hover,.anim .office > img.in:hover{transform:translateY(-6px)}
 .anim .rv-viewport.in .rv-card:hover{transform:translateY(-4px)}
 
-@media (min-width:861px) and (max-width:1000px){.site-header .nav{gap:10px;font-size:10px;letter-spacing:.04em}.site-header .brand span{font-size:16px}.site-header .brand img{width:36px;height:36px}}
 /* Inglês: seletor de idioma e componentes da landing */
-.nav a{white-space:nowrap}
-.nav .lang{border:1px solid rgba(201,165,90,.6);color:var(--gold);display:inline-flex;align-items:center;align-self:center;padding:9px 12px;line-height:1;border-radius:3px;font-size:11px;letter-spacing:.12em}
-.nav .lang:hover,.nav .lang:focus-visible{background:rgba(201,165,90,.14);color:var(--gold)}
-@media (max-width:860px){.nav .lang{display:inline-block;align-self:flex-start;margin-top:14px;padding:10px 16px;font-size:13px}}
 .chips{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px}
 .chips li{font-size:.86rem;color:var(--muted);display:flex;align-items:center;gap:8px}
 .chips li::before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none}
