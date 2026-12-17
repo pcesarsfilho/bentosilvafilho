@@ -424,6 +424,57 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .scope{font-size:.9rem;color:var(--text);max-width:80ch;margin:28px 0 0;border-left:3px solid var(--gold);padding:4px 0 4px 16px}
 .crumbs{font-size:.8rem;color:var(--muted);margin-bottom:6px}.crumbs a{color:var(--gold)}
 </style>
+<style>
+.hero-art{display:block}.hero-art svg{width:100%;height:auto;display:block;overflow:visible}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-ink);flex:none;background:var(--white)}
+.ic svg{width:24px;height:24px}
+.on-dark .ic{background:transparent;color:var(--gold)}
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:40px}
+.vcard{background:var(--white);padding:28px 26px;border-bottom:3px solid var(--gold);display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -22px rgba(14,27,51,.45)}
+.vcard h3{font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.2}
+.vcard p{margin:0;font-size:.95rem;color:var(--text)}
+.path-sec{background:var(--navy);color:var(--cream)}
+.path-sec h2{color:var(--white)}.path-sec h2 em{color:var(--gold)}
+.path{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.path::before{content:"";position:absolute;top:32px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.path li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.path .ic{width:64px;height:64px;background:var(--navy-deep);color:var(--gold);border-width:1.5px;position:relative}
+.path .ic svg{width:28px;height:28px}
+.path .n{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.path h3{font-size:1.2rem;color:var(--white);font-weight:600;line-height:1.2}
+.path p{margin:0;font-size:.85rem;color:var(--muted);max-width:22ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:56px;background:rgba(201,165,90,.35);border:1px solid rgba(201,165,90,.35)}
+.stat{background:var(--navy);padding:26px 22px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.5rem);color:var(--gold);line-height:1.05}
+.stat span{font-size:.84rem;color:var(--muted)}
+.path-note{font-size:.8rem;color:var(--muted);opacity:.85;margin:18px 0 0;max-width:90ch}
+.vsvc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 32px;margin-top:40px}
+.vsvc .it{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(201,165,90,.5)}
+.vsvc h3{font-size:1.25rem;font-weight:600;color:var(--navy);line-height:1.2;margin:2px 0 4px}
+.vsvc p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.vsteps::before{content:"";position:absolute;top:26px;left:26px;right:12%;height:1px;background:var(--gold)}
+.vsteps li{position:relative;display:flex;flex-direction:column;gap:10px}
+.vsteps h3{font-size:1.2rem;font-weight:600;color:var(--navy);line-height:1.2}
+.vsteps p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.who{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:48px;align-items:center;margin-top:56px}
+.who figure{margin:0;position:relative}
+.who.wide{grid-template-columns:1.05fr .95fr}.who.wide img{aspect-ratio:4/3}
+.who img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;position:relative;z-index:1}
+.who figure::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--gold);z-index:0}
+.who .lead{font-size:1.05rem;color:var(--text);margin:8px 0 22px}
+.who .box{margin:0}
+.box li{list-style:none;display:flex;gap:10px;align-items:flex-start}
+.box ul{padding:0}
+.box li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A55A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.scope.small{font-size:.82rem;margin-top:36px}
+@media(max-width:900px){.vcards{grid-template-columns:1fr}.vsvc{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ .path{grid-template-columns:1fr;gap:22px;margin-top:36px}.path::before{top:10px;bottom:10px;left:31px;right:auto;width:1px;height:auto;background:var(--gold)}
+ .path li{flex-direction:row;align-items:flex-start;text-align:left;gap:18px}.path li>div{padding-top:8px}.path p{max-width:none}
+ .vsteps{grid-template-columns:1fr 1fr}.vsteps::before{display:none}.who{grid-template-columns:1fr;gap:40px}.who figure{max-width:420px}}
+@media(max-width:560px){.vsvc{grid-template-columns:1fr}.vsteps{grid-template-columns:1fr}.stat{padding:20px 16px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -455,7 +506,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="stack" style="gap:24px">
       <div class="eyebrow">Migração e nacionalidade · Residência por investimento e naturalização</div>
       <h1>Passaporte brasileiro e “golden visa”: <em>entenda o caminho real antes de investir.</em></h1>
-      <p>O Brasil não vende passaporte nem cidadania. O que existe é a autorização de residência para o estrangeiro que investe em imóvel ou em empresa no país e, depois de anos de residência, a possibilidade de pedir a naturalização, que é o que leva ao passaporte brasileiro. Advogados explicam cada etapa, os prazos e os riscos, para que você decida com informação clara.</p>
+      <p>O Brasil não vende cidadania. O investimento em imóvel ou empresa permite pedir residência; anos depois, a naturalização é que leva ao passaporte. Explicamos cada etapa antes de você investir.</p>
       <div class="btns">
         <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20orienta%C3%A7%C3%A3o%20inicial%20sobre%20resid%C3%AAncia%20por%20investimento%20e%20naturaliza%C3%A7%C3%A3o%20brasileira." data-track="lp_visa_pt_hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.5 2.2 5 5 6.2l1.3-1.3 2 1-.3 1.6c-3.8.3-8.2-3.8-8.7-7.7L9.9 7l1 2z" fill="currentColor" stroke="none"/></svg> Pedir orientação inicial</a>
         <a class="btn btn-line" href="#process">Como funciona</a>
@@ -464,10 +515,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         <li>Sem promessa de resultado</li>
         <li>Advogados inscritos na OAB</li>
         <li>On-line ou presencial</li>
-        <li>Escopo e honorários confirmados por escrito antes de começar</li>
       </ul>
     </div>
-    <img class="mono" src="/img/monograma.png" alt="Bento &amp; Silva Filho" width="340" height="340">
+    <div class="mono hero-art" role="img" aria-label="Ilustração: investimento em imóvel ou empresa, residência e naturalização"><svg viewBox="-20 -20 380 380" width="340" height="340"><circle cx="170" cy="170" r="150" fill="none" stroke="#C9A55A" stroke-width="1.6"/><circle cx="170" cy="170" r="138" fill="none" stroke="#C9A55A" stroke-width=".7" opacity=".55"/><circle cx="170" cy="170" r="92" fill="#13244A" opacity=".55"/><g transform="translate(110 110) scale(5)" fill="none" stroke="#C9A55A" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></g><circle cx="266.4" cy="55.1" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(248.4 37.1) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></g><circle cx="221.3" cy="311.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(203.3 293.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></g><circle cx="22.3" cy="144.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(4.3 126.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></g></svg></div>
   </div>
 </section>
 
@@ -477,11 +527,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Residência e cidadania</div>
       <h2>Investir dá <em>residência</em>, não cidadania</h2>
     </div>
-    <div class="cards3">
-      <div class="area"><h3>Não há lei chamada “golden visa”</h3><p>A expressão é usada pelo mercado. Na lei brasileira, a Lei de Migração (Lei nº 13.445/2017) e resoluções do Conselho Nacional de Imigração (CNIg) permitem a autorização de residência para o estrangeiro que investe em imóvel ou em empresa no Brasil. É autorização de residência, não um programa de cidadania.</p></div>
-      <div class="area"><h3>O passaporte vem com a naturalização</h3><p>O passaporte brasileiro é emitido a quem é brasileiro. O investidor primeiro obtém a residência e, mais tarde, pode pedir a naturalização, se cumprir as condições da lei. O investimento, por si só, não concede a naturalização.</p></div>
-      <div class="area"><h3>A naturalização tem requisitos próprios</h3><p>A naturalização ordinária exige capacidade civil, residência no Brasil por no mínimo quatro anos, capacidade de comunicação em língua portuguesa e ausência de condenação penal ou reabilitação, nos termos da lei (Lei nº 13.445/2017, art. 65). O prazo pode cair para um ano nas hipóteses do art. 66, como ter filho brasileiro, cônjuge ou companheiro brasileiro, ter prestado ou poder prestar serviço relevante ao Brasil ou recomendar-se por capacidade profissional, científica ou artística.</p></div>
+    <div class="vcards">
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg></span><h3>Não existe lei de “golden visa”</h3><p>O nome é de mercado. A lei prevê autorização de residência para quem investe (Lei nº 13.445/2017 e resoluções do CNIg).</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></svg></span><h3>Residência não é cidadania</h3><p>O investimento permite pedir residência. A nacionalidade brasileira depende da naturalização.</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></svg></span><h3>A naturalização tem requisitos</h3><p>Em regra, 4 anos de residência, comunicação em português e ausência de condenação penal (Lei nº 13.445/2017, art. 65).</p></div>
     </div>
+  </div>
+</section>
+
+<section id="path" class="section path-sec on-dark">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">O caminho</div>
+      <h2>Do investimento ao <em>passaporte</em></h2>
+    </div>
+    <ol class="path">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><span class="n">1</span></span><div><h3>Investimento</h3><p>Imóvel urbano ou empresa brasileira, com recursos próprios de origem externa</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" /><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" /><path d="M5 22h14" /></svg><span class="n">2</span></span><div><h3>Residência</h3><p>Pedido de autorização de residência no MigranteWeb</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg><span class="n">3</span></span><div><h3>Prazo indeterminado</h3><p>Renovação, cumpridas as condições</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></svg><span class="n">4</span></span><div><h3>Naturalização</h3><p>4 anos de residência, ou 1 ano nos casos do art. 66</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><span class="n">5</span></span><div><h3>Passaporte</h3><p>Emitido a quem já é brasileiro</p></div></li>
+    </ol>
+    <div class="stats">
+      <div class="stat"><b>R$ 1 milhão</b><span>imóvel urbano, regra geral</span></div>
+      <div class="stat"><b>R$ 700 mil</b><span>imóvel no Norte e no Nordeste</span></div>
+      <div class="stat"><b>R$ 500 mil</b><span>investimento em empresa</span></div>
+      <div class="stat"><b>R$ 150 mil</b><span>empresa de inovação, ciência e tecnologia</span></div>
+    </div>
+    <p class="path-note">Valores mínimos das Resoluções Normativas CNIg nº 36/2018 (imóvel) e nº 13/2017 (empresa), com alterações. Caráter informativo: conferimos a norma vigente na data do pedido.</p>
   </div>
 </section>
 
@@ -491,15 +564,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Caminhos</div>
       <h2>Como podemos <em>ajudar</em></h2>
     </div>
-    <div class="grid-areas">
-      <div class="area"><h3>Residência por investimento imobiliário</h3><p>Autorização de residência para pessoa física que adquire imóvel urbano, pronto ou em construção. O valor mínimo geral é de R$ 1 milhão (nas regiões Norte e Nordeste o mínimo pode ser até 30% menor, ou seja, R$ 700 mil), conforme a Resolução Normativa CNIg nº 36/2018, com alterações. O pedido é feito no sistema MigranteWeb, do Ministério da Justiça e Segurança Pública.</p></div>
-      <div class="area"><h3>Residência por investimento em empresa</h3><p>Investimento em empresa brasileira, como sócio ou acionista, com valor mínimo geral de R$ 500 mil (R$ 150 mil para empresas de inovação, ciência e tecnologia), conforme a Resolução Normativa CNIg nº 13/2017, com alterações.</p></div>
-      <div class="area"><h3>Análise do imóvel ou da empresa</h3><p>Antes de investir: conferência da matrícula, ônus, dívidas e documentos do vendedor, ou da situação societária e fiscal da empresa.</p></div>
-      <div class="area"><h3>Familiares</h3><p>Análise da possibilidade de estender a residência a cônjuge ou companheiro e filhos, conforme as regras vigentes.</p></div>
-      <div class="area"><h3>Renovação e prazo indeterminado</h3><p>Renovação da autorização inicial e posterior pedido de residência por prazo indeterminado, quando preenchidas as condições.</p></div>
-      <div class="area"><h3>Naturalização</h3><p>Conferência dos requisitos, da contagem do prazo de residência, da prova de língua portuguesa e dos antecedentes criminais, e apresentação do pedido ao Ministério da Justiça e Segurança Pública (Portaria nº 623/2020, do Ministério da Justiça e Segurança Pública).</p></div>
+    <div class="vsvc">
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span><div><h3>Investimento em imóvel</h3><p>Residência para quem compra imóvel urbano, pronto ou em construção.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></span><div><h3>Investimento em empresa</h3><p>Residência para sócio ou acionista de empresa brasileira.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg></span><div><h3>Análise antes de investir</h3><p>Matrícula, ônus e documentos do vendedor, ou a situação da empresa.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span><div><h3>Familiares</h3><p>Extensão da residência a cônjuge, companheiro e filhos, quando cabível.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg></span><div><h3>Renovação</h3><p>Renovação e residência por prazo indeterminado.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></svg></span><div><h3>Naturalização</h3><p>Requisitos, contagem do prazo e pedido ao Ministério da Justiça e Segurança Pública.</p></div></div>
     </div>
-    <p class="scope">Os valores e as condições constam de normas que podem mudar. O Decreto nº 12.657/2025 alterou o art. 151 do Decreto nº 9.199/2017, e os requisitos do pedido de residência para investimento passam a constar de ato conjunto dos Ministérios da Justiça e Segurança Pública e das Relações Exteriores. Segundo apuramos, as resoluções do CNIg citadas ainda são a referência usada para valores e procedimentos. Conferimos o texto aplicável na data do seu pedido, e os números acima têm caráter informativo. Também atendemos outros pedidos de visto e de autorização de residência.</p>
+    <p class="scope">O Decreto nº 12.657/2025 alterou o art. 151 do Decreto nº 9.199/2017, e os requisitos do pedido passam a constar de ato conjunto dos Ministérios da Justiça e Segurança Pública e das Relações Exteriores. Também atendemos outros pedidos de visto e de autorização de residência.</p>
   </div>
 </section>
 
@@ -509,30 +582,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Como funciona</div>
       <h2>Do seu objetivo a um <em>plano claro</em></h2>
     </div>
-    <ol class="steps">
-      <li><h3>Avaliação inicial</h3><p>Ouvimos o seu objetivo (residência, naturalização ou ambos), a sua nacionalidade, a situação da família e o investimento que você considera.</p></li>
-      <li><h3>Escopo e honorários por escrito</h3><p>Confirmamos o que será feito e o valor antes de qualquer trabalho.</p></li>
-      <li><h3>Estratégia e documentos</h3><p>Listamos os documentos, que em geral precisam de apostila e tradução juramentada quando emitidos no exterior, e analisamos o investimento.</p></li>
-      <li><h3>Pedido e acompanhamento</h3><p>Preparamos e apresentamos o pedido e acompanhamos o andamento, informando exigências e decisões. Os prazos dependem dos órgãos públicos, e não prometemos nenhum.</p></li>
+    <ol class="vsteps">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><small>Etapa 1</small><h3>Conversa inicial</h3><p>Seu objetivo, nacionalidade, família e investimento.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg></span><small>Etapa 2</small><h3>Escopo por escrito</h3><p>O que será feito e o valor, antes de começar.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span><small>Etapa 3</small><h3>Documentos</h3><p>Lista, apostila e tradução juramentada, quando necessárias.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg></span><small>Etapa 4</small><h3>Pedido e acompanhamento</h3><p>Protocolo e acompanhamento. Os prazos dependem dos órgãos públicos.</p></li>
     </ol>
-    <div class="two">
-      <div class="plain">
-        <div class="eyebrow" style="margin-bottom:10px">Para quem é</div>
-        <p>Investidores e executivos estrangeiros, profissionais que vão se mudar para o Brasil e famílias que querem entender como funcionam a residência e, no longo prazo, a nacionalidade brasileira, inclusive quem é atraído à região por projetos de mineração, terras raras, energia e indústria.</p>
-        <p>Seja qual for o objetivo, o primeiro passo é saber o que a lei realmente permite, o que ela exige ao longo dos anos e o que ela não oferece.</p>
-      </div>
-      <div class="box">
-        <h3>O que enviar</h3>
-        <ul>
-          <li>Sua nacionalidade e a sua situação migratória atual</li>
-          <li>Passaporte e, se já tiver, o CPF</li>
-          <li>O investimento que você considera (imóvel ou empresa), com valores e documentos, se houver</li>
-          <li>Familiares que seriam incluídos</li>
-          <li>Dúvidas sobre prazos e objetivos</li>
-        </ul>
+    <div class="who">
+      <figure><img src="/img/dupla.jpg" alt="Paulo César Silva Filho e Heloísa G. Bento Ferreira, advogados do escritório" loading="lazy" width="800" height="1000"></figure>
+      <div>
+        <div class="eyebrow">Para quem é</div>
+        <p class="lead">Investidores, executivos e famílias que pensam em viver no Brasil, inclusive quem vem à região por projetos de mineração, terras raras, energia e indústria.</p>
+        <div class="box">
+          <h3>O que enviar</h3>
+          <ul>
+          <li>Nacionalidade e situação migratória atual</li>
+          <li>Passaporte e, se tiver, o CPF</li>
+          <li>O investimento pretendido, com valores</li>
+          <li>Familiares a incluir</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <p class="scope">Atuação: direito brasileiro. Não prometemos resultado, aprovação ou prazo, que dependem dos órgãos públicos. Não prestamos consultoria de investimento, tributária ou contábil, e a decisão de investir é sua. As regras e os valores mínimos podem mudar, por isso confirmamos a norma vigente na data do pedido. Esta página tem caráter exclusivamente informativo.</p>
+    <p class="scope small">Atuamos em direito brasileiro. Não prometemos resultado, aprovação ou prazo, nem prestamos consultoria de investimento, tributária ou contábil. Conteúdo informativo.</p>
   </div>
 </section>
 

@@ -424,6 +424,57 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .scope{font-size:.9rem;color:var(--text);max-width:80ch;margin:28px 0 0;border-left:3px solid var(--gold);padding:4px 0 4px 16px}
 .crumbs{font-size:.8rem;color:var(--muted);margin-bottom:6px}.crumbs a{color:var(--gold)}
 </style>
+<style>
+.hero-art{display:block}.hero-art svg{width:100%;height:auto;display:block;overflow:visible}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-ink);flex:none;background:var(--white)}
+.ic svg{width:24px;height:24px}
+.on-dark .ic{background:transparent;color:var(--gold)}
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:40px}
+.vcard{background:var(--white);padding:28px 26px;border-bottom:3px solid var(--gold);display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -22px rgba(14,27,51,.45)}
+.vcard h3{font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.2}
+.vcard p{margin:0;font-size:.95rem;color:var(--text)}
+.path-sec{background:var(--navy);color:var(--cream)}
+.path-sec h2{color:var(--white)}.path-sec h2 em{color:var(--gold)}
+.path{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.path::before{content:"";position:absolute;top:32px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.path li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.path .ic{width:64px;height:64px;background:var(--navy-deep);color:var(--gold);border-width:1.5px;position:relative}
+.path .ic svg{width:28px;height:28px}
+.path .n{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.path h3{font-size:1.2rem;color:var(--white);font-weight:600;line-height:1.2}
+.path p{margin:0;font-size:.85rem;color:var(--muted);max-width:22ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:56px;background:rgba(201,165,90,.35);border:1px solid rgba(201,165,90,.35)}
+.stat{background:var(--navy);padding:26px 22px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.5rem);color:var(--gold);line-height:1.05}
+.stat span{font-size:.84rem;color:var(--muted)}
+.path-note{font-size:.8rem;color:var(--muted);opacity:.85;margin:18px 0 0;max-width:90ch}
+.vsvc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 32px;margin-top:40px}
+.vsvc .it{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(201,165,90,.5)}
+.vsvc h3{font-size:1.25rem;font-weight:600;color:var(--navy);line-height:1.2;margin:2px 0 4px}
+.vsvc p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.vsteps::before{content:"";position:absolute;top:26px;left:26px;right:12%;height:1px;background:var(--gold)}
+.vsteps li{position:relative;display:flex;flex-direction:column;gap:10px}
+.vsteps h3{font-size:1.2rem;font-weight:600;color:var(--navy);line-height:1.2}
+.vsteps p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.who{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:48px;align-items:center;margin-top:56px}
+.who figure{margin:0;position:relative}
+.who.wide{grid-template-columns:1.05fr .95fr}.who.wide img{aspect-ratio:4/3}
+.who img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;position:relative;z-index:1}
+.who figure::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--gold);z-index:0}
+.who .lead{font-size:1.05rem;color:var(--text);margin:8px 0 22px}
+.who .box{margin:0}
+.box li{list-style:none;display:flex;gap:10px;align-items:flex-start}
+.box ul{padding:0}
+.box li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A55A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.scope.small{font-size:.82rem;margin-top:36px}
+@media(max-width:900px){.vcards{grid-template-columns:1fr}.vsvc{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ .path{grid-template-columns:1fr;gap:22px;margin-top:36px}.path::before{top:10px;bottom:10px;left:31px;right:auto;width:1px;height:auto;background:var(--gold)}
+ .path li{flex-direction:row;align-items:flex-start;text-align:left;gap:18px}.path li>div{padding-top:8px}.path p{max-width:none}
+ .vsteps{grid-template-columns:1fr 1fr}.vsteps::before{display:none}.who{grid-template-columns:1fr;gap:40px}.who figure{max-width:420px}}
+@media(max-width:560px){.vsvc{grid-template-columns:1fr}.vsteps{grid-template-columns:1fr}.stat{padding:20px 16px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -455,19 +506,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="stack" style="gap:24px">
       <div class="eyebrow">Immigration and nationality · Residence by investment and naturalization</div>
       <h1>Brazilian passport and “golden visa”: <em>understand the real path before you invest.</em></h1>
-      <p>Brazil does not sell passports or citizenship. What exists is a residence authorization for foreigners who invest in real estate or in a Brazilian company and, after years of residence, the possibility of applying for naturalization, which is what leads to a Brazilian passport. Brazilian attorneys explain each step, the timelines and the risks, so you can decide with clear information.</p>
+      <p>Brazil does not sell citizenship. Investing in property or a company lets you apply for residence; years later, naturalization is what leads to a Brazilian passport. We explain each step before you invest.</p>
       <div class="btns">
         <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Hello%2C%20I%20would%20like%20an%20initial%20assessment%20about%20residence%20by%20investment%20and%20Brazilian%20naturalization." data-track="lp_visa_en_hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.5 2.2 5 5 6.2l1.3-1.3 2 1-.3 1.6c-3.8.3-8.2-3.8-8.7-7.7L9.9 7l1 2z" fill="currentColor" stroke="none"/></svg> Ask for an initial assessment</a>
         <a class="btn btn-line" href="#process">How it works</a>
       </div>
       <ul class="chips">
         <li>No promise of results</li>
-        <li>Brazilian attorneys, OAB registered</li>
-        <li>Online or in person, calls with an interpreter if needed</li>
-        <li>Scope and fee confirmed in writing first</li>
+        <li>Attorneys registered with the Brazilian Bar Association (OAB)</li>
+        <li>Online or in person, with an interpreter if needed</li>
       </ul>
     </div>
-    <img class="mono" src="/img/monograma.png" alt="Bento &amp; Silva Filho" width="340" height="340">
+    <div class="mono hero-art" role="img" aria-label="Illustration: investment in property or a company, residence and naturalization"><svg viewBox="-20 -20 380 380" width="340" height="340"><circle cx="170" cy="170" r="150" fill="none" stroke="#C9A55A" stroke-width="1.6"/><circle cx="170" cy="170" r="138" fill="none" stroke="#C9A55A" stroke-width=".7" opacity=".55"/><circle cx="170" cy="170" r="92" fill="#13244A" opacity=".55"/><g transform="translate(110 110) scale(5)" fill="none" stroke="#C9A55A" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></g><circle cx="266.4" cy="55.1" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(248.4 37.1) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></g><circle cx="221.3" cy="311.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(203.3 293.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></g><circle cx="22.3" cy="144.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(4.3 126.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></g></svg></div>
   </div>
 </section>
 
@@ -477,11 +527,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Residence and citizenship</div>
       <h2>Investing gives you <em>residence</em>, not citizenship</h2>
     </div>
-    <div class="cards3">
-      <div class="area"><h3>There is no statute called “golden visa”</h3><p>The term is used by the market. In Brazilian law, the Migration Law (Law No. 13,445/2017) and resolutions of the National Immigration Council (Conselho Nacional de Imigração, CNIg) allow a residence authorization for foreigners who invest in real estate or in a company in Brazil. It is a residence authorization, not a citizenship program.</p></div>
-      <div class="area"><h3>A passport comes with naturalization</h3><p>A Brazilian passport is issued to Brazilian citizens. An investor first obtains residence and may later apply for naturalization, if the legal conditions are met. Investing does not, by itself, grant naturalization.</p></div>
-      <div class="area"><h3>Naturalization has its own conditions</h3><p>Ordinary naturalization requires civil capacity, residence in Brazil for at least four years, the ability to communicate in Portuguese, and no criminal conviction, or rehabilitation from one, as the law provides (Law No. 13,445/2017, art. 65). The period can be reduced to one year in the cases of art. 66, such as having a Brazilian child, a Brazilian spouse or partner, having rendered or being able to render relevant service to Brazil, or being recommended by professional, scientific or artistic ability.</p></div>
+    <div class="vcards">
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg></span><h3>There is no “golden visa” law</h3><p>The name comes from the market. Brazilian law provides a residence authorization for investors (Law No. 13,445/2017 and resolutions of the National Immigration Council, CNIg).</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></svg></span><h3>Residence is not citizenship</h3><p>Investing lets you apply for residence. Brazilian nationality depends on naturalization.</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></svg></span><h3>Naturalization has requirements</h3><p>As a rule, 4 years of residence, ability to communicate in Portuguese and no criminal conviction (Law No. 13,445/2017, art. 65).</p></div>
     </div>
+  </div>
+</section>
+
+<section id="path" class="section path-sec on-dark">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">The path</div>
+      <h2>From investment to <em>passport</em></h2>
+    </div>
+    <ol class="path">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><span class="n">1</span></span><div><h3>Investment</h3><p>Urban property or a Brazilian company, with your own funds from abroad</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" /><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" /><path d="M5 22h14" /></svg><span class="n">2</span></span><div><h3>Residence</h3><p>Residence authorization filed on MigranteWeb</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg><span class="n">3</span></span><div><h3>Indefinite term</h3><p>Renewal, once the conditions are met</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></svg><span class="n">4</span></span><div><h3>Naturalization</h3><p>4 years of residence, or 1 year in the cases of art. 66</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><span class="n">5</span></span><div><h3>Passport</h3><p>Issued to Brazilian nationals</p></div></li>
+    </ol>
+    <div class="stats">
+      <div class="stat"><b>R$ 1 million</b><span>urban property, general rule</span></div>
+      <div class="stat"><b>R$ 700,000</b><span>property in the North and Northeast</span></div>
+      <div class="stat"><b>R$ 500,000</b><span>investment in a company</span></div>
+      <div class="stat"><b>R$ 150,000</b><span>innovation, science and technology company</span></div>
+    </div>
+    <p class="path-note">Minimum amounts under CNIg Normative Resolutions No. 36/2018 (property) and No. 13/2017 (company), as amended. For information only: we check the rules in force on the date of your application.</p>
   </div>
 </section>
 
@@ -491,15 +564,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Routes</div>
       <h2>How we can <em>help you</em></h2>
     </div>
-    <div class="grid-areas">
-      <div class="area"><h3>Residence by real estate investment</h3><p>Residence authorization for individuals who buy urban real estate, built or under construction. The general minimum is R$ 1 million (in the North and Northeast the minimum may be up to 30% lower, that is, R$ 700,000), under CNIg Normative Resolution No. 36/2018, as amended. Applications are filed through MigranteWeb, the Ministry of Justice and Public Security system.</p></div>
-      <div class="area"><h3>Residence by investment in a company</h3><p>Investment in a Brazilian company as a shareholder or partner, with a general minimum of R$ 500,000 (R$ 150,000 for innovation, science and technology companies), under CNIg Normative Resolution No. 13/2017, as amended.</p></div>
-      <div class="area"><h3>Property or company due diligence</h3><p>Before you invest: review of the property registration (matrícula), liens, debts and the seller's documents, or of the company's corporate and tax standing.</p></div>
-      <div class="area"><h3>Family members</h3><p>Analysis of whether the residence can be extended to your spouse or partner and children, under the rules in force.</p></div>
-      <div class="area"><h3>Renewal and indefinite residence</h3><p>Renewal of the initial authorization and the later request for residence for an indefinite period (permanent residence), when its conditions are met.</p></div>
-      <div class="area"><h3>Naturalization</h3><p>Checking the requirements, how the residence period is counted, proof of Portuguese and criminal-record documents, and filing the request with the Ministry of Justice and Public Security (Ordinance (Portaria) No. 623/2020 of the Ministry of Justice and Public Security).</p></div>
+    <div class="vsvc">
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span><div><h3>Property investment</h3><p>Residence for buyers of urban property, completed or under construction.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></span><div><h3>Company investment</h3><p>Residence for partners or shareholders of a Brazilian company.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg></span><div><h3>Review before investing</h3><p>Title registration (matrícula), liens and seller documents, or the company status.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span><div><h3>Family members</h3><p>Extending residence to a spouse, partner and children, where possible.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg></span><div><h3>Renewal</h3><p>Renewal and residence for an indefinite term.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></svg></span><div><h3>Naturalization</h3><p>Requirements, residence count and filing with the Ministry of Justice and Public Security.</p></div></div>
     </div>
-    <p class="scope">Amounts and conditions are set by norms that can change. Decree No. 12,657/2025 amended art. 151 of Decree No. 9,199/2017, so the requirements for investment-based residence are now to be set by a joint act of the Ministries of Justice and Public Security and of Foreign Affairs. As far as we could verify, the CNIg resolutions cited above are still the reference for amounts and procedures. We check the text that applies on the date of your application, and the figures above are informative. We also handle other visa and residence-authorization applications.</p>
+    <p class="scope">Decree No. 12,657/2025 amended art. 151 of Decree No. 9,199/2017, and the application requirements are now set by a joint act of the Ministries of Justice and Public Security and of Foreign Affairs. We also handle other visa and residence applications.</p>
   </div>
 </section>
 
@@ -509,30 +582,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">How it works</div>
       <h2>From your goal to a <em>clear plan</em></h2>
     </div>
-    <ol class="steps">
-      <li><h3>Initial assessment</h3><p>We listen to your goal (residence, naturalization or both), your nationality, your family situation and the investment you are considering.</p></li>
-      <li><h3>Scope and fee in writing</h3><p>We confirm what we will do and the fee before any work starts.</p></li>
-      <li><h3>Strategy and documents</h3><p>We list the documents, which usually need an apostille and a sworn translation (tradução juramentada) when issued abroad, and review the investment.</p></li>
-      <li><h3>Application and follow-up</h3><p>We prepare and file the request and follow its progress, informing you of requirements and decisions. Timelines depend on public authorities, and we do not promise any.</p></li>
+    <ol class="vsteps">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><small>Step 1</small><h3>First conversation</h3><p>Your goal, nationality, family and investment.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg></span><small>Step 2</small><h3>Scope in writing</h3><p>What we will do and the fee, before we start.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span><small>Step 3</small><h3>Documents</h3><p>Checklist, apostille and sworn translation where needed.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg></span><small>Step 4</small><h3>Filing and follow-up</h3><p>We file and follow the case. Timelines depend on the authorities.</p></li>
     </ol>
-    <div class="two">
-      <div class="plain">
-        <div class="eyebrow" style="margin-bottom:10px">Who this is for</div>
-        <p>Foreign investors and executives, professionals relocating to Brazil and families who want to understand how residence and, in the long term, Brazilian nationality work, including people drawn to the region by mining, rare earths, energy and industrial projects.</p>
-        <p>Whatever your goal, the first step is to know what the law really allows, what it requires from you over the years and what it does not offer.</p>
-      </div>
-      <div class="box">
-        <h3>What to send us</h3>
-        <ul>
+    <div class="who">
+      <figure><img src="/img/dupla.jpg" alt="Paulo César Silva Filho and Heloísa G. Bento Ferreira, attorneys at the firm" loading="lazy" width="800" height="1000"></figure>
+      <div>
+        <div class="eyebrow">Who this is for</div>
+        <p class="lead">Investors, executives and families considering life in Brazil, including those coming to the region for mining, rare earths, energy and industrial projects.</p>
+        <div class="box">
+          <h3>What to send us</h3>
+          <ul>
           <li>Your nationality and current immigration status</li>
-          <li>Passport details and, if you have one, your Brazilian CPF</li>
-          <li>The investment you are considering (property or company), with amounts and documents if you have them</li>
-          <li>Family members who would be included</li>
-          <li>Questions about timing and goals</li>
-        </ul>
+          <li>Passport and, if you have one, your Brazilian taxpayer ID (CPF)</li>
+          <li>The investment you have in mind, with amounts</li>
+          <li>Family members to include</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <p class="scope">Scope: we practice Brazilian law. We do not promise results, approval or timelines, which depend on public authorities. We do not give investment, tax or accounting advice, and the decision to invest is yours. Rules and minimum amounts can change, so we confirm the norm in force at the time of your application. This page is for information only.</p>
+    <p class="scope small">We practice Brazilian law. We do not promise results, approval or timelines, and we do not give investment, tax or accounting advice. For information only.</p>
   </div>
 </section>
 
@@ -594,7 +666,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <p>Bento &amp; Silva Filho Advogados · Av. Dr. David Benedito Ottoni, 645, sala 02 · Jardim dos Estados · Poços de Caldas, Minas Gerais, Brazil</p>
     <p><a href="/politica-de-privacidade.html" lang="pt-BR">Privacy policy (Portuguese)</a> · <a href="/politica-de-privacidade.html#cookies" data-cookies lang="pt-BR">Cookies</a> · <a href="https://www.instagram.com/bentosilvafilhoadv/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/bentosilvafilhoadv" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/bentosilvafilhoadv/" target="_blank" rel="noopener">LinkedIn</a></p>
     <p class="guides">Learn more about the firm: <a href="/en/">Bento &amp; Silva Filho Advogados</a> · <a href="/en/real-estate-lawyer-pocos-de-caldas/">Renting or buying property in Poços de Caldas</a></p>
-    <p class="legal">Partnership practice of attorneys Paulo César Silva Filho, OAB/MG 210.883, owner of Paulo Cesar Filho Sociedade Individual de Advocacia (CNPJ 66.440.951/0001-90; OAB/MG registration no. 22.728), and Heloísa G. Bento Ferreira, OAB/MG 225.014 and OAB/SP 463.498. The sole-proprietorship law firm is incorporated and governed under arts. 15 to 17 of Law No. 8,906/1994 (Statute of the Bar), arts. 37 to 43 of the General Regulation and Provimento No. 170/2016 of the OAB Federal Council. Identification disclosed under art. 44 of the OAB Code of Ethics and Discipline (CFOAB Resolution No. 02/2015) and arts. 1, 3 and 4 of Provimento No. 205/2021. Informational content only: it does not replace the individual analysis of each case and does not create an attorney-client relationship, which exists only after engagement is agreed in writing. OAB is the Brazilian Bar Association.</p>
+    <p class="legal">Partnership practice of attorneys Paulo César Silva Filho, OAB/MG 210.883, owner of Paulo Cesar Filho Sociedade Individual de Advocacia (company tax ID, CNPJ, no. 66.440.951/0001-90; OAB/MG registration no. 22.728), and Heloísa G. Bento Ferreira, OAB/MG 225.014 and OAB/SP 463.498. The sole-proprietorship law firm is incorporated and governed under arts. 15 to 17 of Law No. 8,906/1994 (Statute of the Bar), arts. 37 to 43 of the General Regulation and Provimento No. 170/2016 of the OAB Federal Council. Identification disclosed under art. 44 of the OAB Code of Ethics and Discipline (CFOAB Resolution No. 02/2015) and arts. 1, 3 and 4 of Provimento No. 205/2021. Informational content only: it does not replace the individual analysis of each case and does not create an attorney-client relationship, which exists only after engagement is agreed in writing. OAB: Ordem dos Advogados do Brasil, the Brazilian Bar Association.</p>
   </div>
 </footer>
 <div class="fab" id="fab">

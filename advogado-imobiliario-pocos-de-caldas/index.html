@@ -38,7 +38,8 @@
  "telephone": "+55-35-98805-6692",
  "availableLanguage": [
   "pt-BR",
-  "en"
+  "en",
+  "es"
  ],
  "address": {
   "@type": "PostalAddress",
@@ -55,7 +56,7 @@
   },
   {
    "@type": "Country",
-   "name": "Brasil"
+   "name": "Brazil"
   }
  ],
  "sameAs": [
@@ -407,6 +408,57 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .scope{font-size:.9rem;color:var(--text);max-width:80ch;margin:28px 0 0;border-left:3px solid var(--gold);padding:4px 0 4px 16px}
 .crumbs{font-size:.8rem;color:var(--muted);margin-bottom:6px}.crumbs a{color:var(--gold)}
 </style>
+<style>
+.hero-art{display:block}.hero-art svg{width:100%;height:auto;display:block;overflow:visible}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-ink);flex:none;background:var(--white)}
+.ic svg{width:24px;height:24px}
+.on-dark .ic{background:transparent;color:var(--gold)}
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:40px}
+.vcard{background:var(--white);padding:28px 26px;border-bottom:3px solid var(--gold);display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -22px rgba(14,27,51,.45)}
+.vcard h3{font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.2}
+.vcard p{margin:0;font-size:.95rem;color:var(--text)}
+.path-sec{background:var(--navy);color:var(--cream)}
+.path-sec h2{color:var(--white)}.path-sec h2 em{color:var(--gold)}
+.path{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.path::before{content:"";position:absolute;top:32px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.path li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.path .ic{width:64px;height:64px;background:var(--navy-deep);color:var(--gold);border-width:1.5px;position:relative}
+.path .ic svg{width:28px;height:28px}
+.path .n{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.path h3{font-size:1.2rem;color:var(--white);font-weight:600;line-height:1.2}
+.path p{margin:0;font-size:.85rem;color:var(--muted);max-width:22ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:56px;background:rgba(201,165,90,.35);border:1px solid rgba(201,165,90,.35)}
+.stat{background:var(--navy);padding:26px 22px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.5rem);color:var(--gold);line-height:1.05}
+.stat span{font-size:.84rem;color:var(--muted)}
+.path-note{font-size:.8rem;color:var(--muted);opacity:.85;margin:18px 0 0;max-width:90ch}
+.vsvc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 32px;margin-top:40px}
+.vsvc .it{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(201,165,90,.5)}
+.vsvc h3{font-size:1.25rem;font-weight:600;color:var(--navy);line-height:1.2;margin:2px 0 4px}
+.vsvc p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.vsteps::before{content:"";position:absolute;top:26px;left:26px;right:12%;height:1px;background:var(--gold)}
+.vsteps li{position:relative;display:flex;flex-direction:column;gap:10px}
+.vsteps h3{font-size:1.2rem;font-weight:600;color:var(--navy);line-height:1.2}
+.vsteps p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.who{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:48px;align-items:center;margin-top:56px}
+.who figure{margin:0;position:relative}
+.who.wide{grid-template-columns:1.05fr .95fr}.who.wide img{aspect-ratio:4/3}
+.who img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;position:relative;z-index:1}
+.who figure::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--gold);z-index:0}
+.who .lead{font-size:1.05rem;color:var(--text);margin:8px 0 22px}
+.who .box{margin:0}
+.box li{list-style:none;display:flex;gap:10px;align-items:flex-start}
+.box ul{padding:0}
+.box li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A55A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.scope.small{font-size:.82rem;margin-top:36px}
+@media(max-width:900px){.vcards{grid-template-columns:1fr}.vsvc{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ .path{grid-template-columns:1fr;gap:22px;margin-top:36px}.path::before{top:10px;bottom:10px;left:31px;right:auto;width:1px;height:auto;background:var(--gold)}
+ .path li{flex-direction:row;align-items:flex-start;text-align:left;gap:18px}.path li>div{padding-top:8px}.path p{max-width:none}
+ .vsteps{grid-template-columns:1fr 1fr}.vsteps::before{display:none}.who{grid-template-columns:1fr;gap:40px}.who figure{max-width:420px}}
+@media(max-width:560px){.vsvc{grid-template-columns:1fr}.vsteps{grid-template-columns:1fr}.stat{padding:20px 16px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -421,12 +473,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="nav" id="menu" aria-label="Menu principal">
-      <a href="#importa">POR QUE IMPORTA</a>
-      <a href="#servicos">SERVIÇOS</a>
-      <a href="#como-funciona">COMO FUNCIONA</a>
-      <a href="#duvidas">DÚVIDAS</a>
+      <a href="#risks">POR QUE IMPORTA</a>
+      <a href="#services">SERVIÇOS</a>
+      <a href="#process">COMO FUNCIONA</a>
+      <a href="#faq">DÚVIDAS</a>
       <a href="/">O ESCRITÓRIO</a>
-      <a href="#contato" class="cta">CONTATO</a>
+      <a href="#contact" class="cta">CONTATO</a>
       <a href="https://www.linkedin.com/company/bentosilvafilhoadv/" class="nav-li" target="_blank" rel="noopener" aria-label="LinkedIn do escritório"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg><span>LINKEDIN</span></a>
       <span class="langs" role="group" aria-label="Idioma / Language / Idioma"><span aria-current="true" lang="pt-BR">PT</span><a href="/en/real-estate-lawyer-pocos-de-caldas/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a><a href="/es/abogado-inmobiliario-pocos-de-caldas/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a></span>
     </nav>
@@ -436,86 +488,107 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <section id="top" class="hero on-dark">
   <div class="wrap">
     <div class="stack" style="gap:24px">
-      <div class="eyebrow">Direito imobiliário · Poços de Caldas-MG · Atendimento on-line e presencial</div>
+      <div class="eyebrow">Direito imobiliário · Poços de Caldas-MG · On-line e presencial</div>
       <h1>Vai morar em Poços de Caldas? <em>Entenda o contrato antes de assinar.</em></h1>
-      <p>Apoio jurídico para profissionais, famílias e empresas que estão se mudando para Poços de Caldas, inclusive para atuar em projetos de mineração, terras raras, energia e indústria na região, vindos de outros estados ou do exterior. Advogados analisam o seu contrato de aluguel ou de compra do imóvel e explicam tudo em um relatório escrito, claro e objetivo.</p>
+      <p>Para quem chega de outros estados ou do exterior, inclusive para projetos de mineração, terras raras, energia e indústria. Analisamos o contrato de aluguel ou de compra e explicamos tudo em um relatório escrito.</p>
       <div class="btns">
-        <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Ol%C3%A1%2C%20vou%20me%20mudar%20para%20Po%C3%A7os%20de%20Caldas%20e%20gostaria%20de%20ajuda%20para%20analisar%20um%20contrato%20de%20im%C3%B3vel." data-track="lp_pt_hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.5 2.2 5 5 6.2l1.3-1.3 2 1-.3 1.6c-3.8.3-8.2-3.8-8.7-7.7L9.9 7l1 2z" fill="currentColor" stroke="none"/></svg> Enviar meu contrato</a>
-        <a class="btn btn-line" href="#como-funciona">Como funciona</a>
+        <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Ol%C3%A1%2C%20vou%20me%20mudar%20para%20Po%C3%A7os%20de%20Caldas%20e%20gostaria%20de%20ajuda%20para%20analisar%20um%20contrato%20de%20im%C3%B3vel." data-track="lp_prop_pt_hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.5 2.2 5 5 6.2l1.3-1.3 2 1-.3 1.6c-3.8.3-8.2-3.8-8.7-7.7L9.9 7l1 2z" fill="currentColor" stroke="none"/></svg> Enviar meu contrato</a>
+        <a class="btn btn-line" href="#process">Como funciona</a>
       </div>
       <ul class="chips">
         <li>Relatório escrito, em linguagem clara</li>
         <li>Advogados inscritos na OAB</li>
         <li>On-line ou presencial</li>
-        <li>Escopo e honorários confirmados por escrito antes de começar</li>
       </ul>
     </div>
-    <img class="mono" src="/img/monograma.png" alt="Monograma Bento &amp; Silva Filho" width="340" height="340">
+    <div class="mono hero-art" role="img" aria-label="Ilustração: imóvel, chave, contrato e balança da justiça"><svg viewBox="-20 -20 380 380" width="340" height="340"><circle cx="170" cy="170" r="150" fill="none" stroke="#C9A55A" stroke-width="1.6"/><circle cx="170" cy="170" r="138" fill="none" stroke="#C9A55A" stroke-width=".7" opacity=".55"/><circle cx="170" cy="170" r="92" fill="#13244A" opacity=".55"/><g transform="translate(110 110) scale(5)" fill="none" stroke="#C9A55A" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></g><circle cx="266.4" cy="55.1" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(248.4 37.1) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></g><circle cx="221.3" cy="311.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(203.3 293.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></g><circle cx="22.3" cy="144.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(4.3 126.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></g></svg></div>
   </div>
 </section>
 
-<section id="importa" class="section">
+<section id="risks" class="section">
   <div class="wrap">
     <div class="stack">
       <div class="eyebrow">Por que importa</div>
-      <h2>Quem chega à cidade <em>assina rápido</em></h2>
+      <h2>Contrato de imóvel tem <em>armadilhas</em></h2>
     </div>
-    <div class="cards3">
-      <div class="area"><h3>Pressa e contratos-padrão</h3><p>Quem se muda por causa de um novo trabalho costuma ter pouco tempo para escolher o imóvel e assina o contrato que a imobiliária ou o vendedor apresenta. Esses modelos têm cláusulas de multa, reajuste e rescisão que valem a pena revisar e negociar.</p></div>
-      <div class="area"><h3>Propriedade depende do registro</h3><p>Comprar imóvel não termina com a assinatura nem com o pagamento. A propriedade só passa com o registro do título no Cartório de Registro de Imóveis, e a maioria das compras exige escritura pública (Código Civil, arts. 1.245 e 108). Conferimos os documentos antes de você pagar.</p></div>
-      <div class="area"><h3>A locação tem lei própria</h3><p>O aluguel residencial segue a Lei nº 8.245/1991 (Lei do Inquilinato), que trata de garantias, caução, reajuste, rescisão e do que acontece se o imóvel for vendido durante o contrato. Conhecer as regras evita surpresas.</p></div>
+    <div class="vcards">
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg></span><h3>Contrato padrão esconde riscos</h3><p>Modelos prontos trazem multa, reajuste e garantia que vale negociar antes de assinar.</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span><h3>Propriedade depende do registro</h3><p>Pagar e assinar não basta: o imóvel passa a ser seu com o registro no cartório (Código Civil, art. 1.245).</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg></span><h3>Aluguel tem lei própria</h3><p>A Lei do Inquilinato (Lei nº 8.245/1991) regula garantia, reajuste, rescisão e a venda do imóvel alugado.</p></div>
     </div>
   </div>
 </section>
 
-<section id="servicos" class="section areas">
+<section id="path" class="section path-sec on-dark">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">Na compra</div>
+      <h2>O imóvel só é seu <em>depois do registro</em></h2>
+    </div>
+    <ol class="path">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span class="n">1</span></span><div><h3>Proposta e contrato</h3><p>Minuta da compra ou compromisso de compra e venda</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg><span class="n">2</span></span><div><h3>Análise jurídica</h3><p>Contrato, matrícula e documentos do vendedor</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg><span class="n">3</span></span><div><h3>Assinatura</h3><p>Com as cláusulas ajustadas</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg><span class="n">4</span></span><div><h3>Escritura pública</h3><p>Exigida na maioria das compras (Código Civil, art. 108)</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg><span class="n">5</span></span><div><h3>Registro</h3><p>No Cartório de Registro de Imóveis (Código Civil, art. 1.245)</p></div></li>
+    </ol>
+    <div class="stats">
+      <div class="stat"><b>1</b><span>só uma modalidade de garantia por contrato de aluguel</span></div>
+      <div class="stat"><b>3 meses</b><span>limite da caução em dinheiro</span></div>
+      <div class="stat"><b>2 a 3 dias</b><span>úteis para o relatório, em geral</span></div>
+      <div class="stat"><b>3 idiomas</b><span>português, inglês e espanhol, com intérprete quando necessário</span></div>
+    </div>
+    <p class="path-note">Lei do Inquilinato (Lei nº 8.245/1991), art. 37, parágrafo único, e art. 38, § 2º; Código Civil, arts. 108 e 1.245. O prazo do relatório conta dos documentos completos e do pagamento. Conteúdo informativo.</p>
+  </div>
+</section>
+
+<section id="services" class="section areas">
   <div class="wrap">
     <div class="stack">
       <div class="eyebrow">Serviços</div>
       <h2>Como podemos <em>ajudar</em></h2>
     </div>
-    <div class="grid-areas">
-      <div class="area"><h3>Análise de contrato de locação</h3><p>Aluguel residencial, moradia fornecida por empresa, garantia, caução, reajuste, multa e rescisão.</p></div>
-      <div class="area"><h3>Análise de contrato de compra e venda</h3><p>Compromisso de compra e venda, cronograma de pagamento, multas, escritura e financiamento, com sugestão de ajustes.</p></div>
-      <div class="area"><h3>Conferência da documentação do imóvel</h3><p>Matrícula, ônus, dívidas, situação condominial e fiscal e documentos do vendedor.</p></div>
-      <div class="area"><h3>Imóvel na planta e lançamentos</h3><p>Contratos com construtoras, atraso na entrega, cobranças extras e distrato.</p></div>
-      <div class="area"><h3>Condomínios</h3><p>Convenção, taxas, assembleias e conflitos com o condomínio ou vizinhos.</p></div>
-      <div class="area"><h3>Outras necessidades jurídicas</h3><p>Questões de consumo, contrato de trabalho, testamento e sucessões, e direito de família.</p></div>
+    <div class="vsvc">
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><div><h3>Contrato de aluguel</h3><p>Garantia, caução, reajuste, multa e rescisão.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg></span><div><h3>Contrato de compra</h3><p>Compromisso de compra e venda, pagamentos, multas e escritura.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg></span><div><h3>Documentação do imóvel</h3><p>Matrícula, ônus, dívidas, condomínio e documentos do vendedor.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></span><div><h3>Imóvel na planta</h3><p>Contratos com construtoras, atraso na entrega e distrato.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span><div><h3>Condomínio</h3><p>Convenção, taxas, assembleias e conflitos com vizinhos.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><div><h3>Outras demandas</h3><p>Consumidor, trabalho, família e sucessões.</p></div></div>
     </div>
-    <p class="scope">Para contratos de compra e venda, você também pode contratar a <a href="/analise-contrato-compra-venda/">análise on-line do contrato</a>, enviando os documentos pelo site.</p>
+    <p class="scope">Também atuamos em visto, residência por investimento e naturalização: veja a <a href="/visto-de-investidor-e-cidadania-brasileira/">página específica</a>.</p>
   </div>
 </section>
 
-<section id="como-funciona" class="section">
+<section id="process" class="section">
   <div class="wrap">
     <div class="stack">
       <div class="eyebrow">Como funciona</div>
-      <h2>Dos documentos a uma <em>resposta clara</em></h2>
+      <h2>Dos seus documentos a uma <em>resposta clara</em></h2>
     </div>
-    <ol class="steps">
-      <li><h3>Envie os documentos</h3><p>Por WhatsApp ou e-mail. Fotos legíveis são aceitas.</p></li>
-      <li><h3>Escopo e valor por escrito</h3><p>Dizemos o que é necessário e confirmamos o escopo e os honorários antes de qualquer trabalho.</p></li>
-      <li><h3>Relatório escrito</h3><p>Um advogado analisa os documentos e entrega relatório com quadro de riscos e ajustes sugeridos, em geral em 2 a 3 dias úteis após documentos completos e pagamento.</p></li>
-      <li><h3>Dúvidas e próximos passos</h3><p>Respondemos suas perguntas, apoiamos a negociação, se você quiser, e orientamos até a assinatura e o registro.</p></li>
+    <ol class="vsteps">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg></span><small>Etapa 1</small><h3>Envie os documentos</h3><p>Por WhatsApp ou e-mail; fotos servem.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg></span><small>Etapa 2</small><h3>Escopo por escrito</h3><p>Escopo e valor confirmados antes de começar.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></svg></span><small>Etapa 3</small><h3>Relatório escrito</h3><p>Riscos e ajustes recomendados, em geral em 2 a 3 dias úteis.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><small>Etapa 4</small><h3>Próximos passos</h3><p>Apoio na negociação, na assinatura e no registro.</p></li>
     </ol>
-    <div class="two">
-      <div class="plain">
-        <div class="eyebrow" style="margin-bottom:10px">Para quem é</div>
-        <p>Engenheiros, geólogos, executivos, consultores e equipes técnicas que vão trabalhar em projetos de mineração, terras raras, energia e indústria na região, suas famílias, e equipes de RH ou de mobilidade que querem uma explicação independente do contrato antes de o novo morador assinar.</p>
-        <p>Seja um aluguel para o primeiro ano, a compra da casa própria ou um investimento, o objetivo é o mesmo: que você saiba o que está assinando e o que fazer se algo der errado.</p>
-      </div>
-      <div class="box">
-        <h3>O que enviar</h3>
-        <ul>
-          <li>A minuta do contrato (PDF ou fotos legíveis)</li>
-          <li>Na compra: a matrícula do imóvel, se você tiver</li>
-          <li>Seus dados de identificação e o CPF</li>
-          <li>Dados do locador ou do vendedor e conversas com a imobiliária</li>
-          <li>Não sabe o que tem? Envie o que tiver e dizemos o que mais é preciso.</li>
-        </ul>
+    <div class="who wide">
+      <figure><img src="/img/escritorio-1.jpg" alt="Paulo César Silva Filho e Heloísa G. Bento Ferreira no escritório, em Poços de Caldas" loading="lazy" width="1200" height="900"></figure>
+      <div>
+        <div class="eyebrow">Para quem é</div>
+        <p class="lead">Profissionais, famílias e equipes de RH que chegam a Poços de Caldas, inclusive para projetos de mineração, terras raras, energia e indústria.</p>
+        <div class="box">
+          <h3>O que enviar</h3>
+          <ul>
+          <li>A minuta do contrato (PDF ou fotos)</li>
+          <li>Na compra, a matrícula do imóvel, se tiver</li>
+          <li>Documento de identidade e CPF</li>
+          <li>Dados do locador ou do vendedor</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <p class="scope">Atuação: direito brasileiro. Não prestamos consultoria tributária ou contábil. Para vistos, residência por investimento e naturalização, veja <a href="/visto-de-investidor-e-cidadania-brasileira/">a página específica</a>. O relatório é uma análise jurídica do contrato e não substitui a avaliação de cada caso concreto.</p>
+    <p class="scope small">Atuamos em direito brasileiro. Não prestamos consultoria tributária ou contábil. Conteúdo informativo.</p>
   </div>
 </section>
 
@@ -525,11 +598,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <h2>Tem um contrato para analisar? <em>Envie antes de assinar.</em></h2>
       <p>Mande uma mensagem pelo WhatsApp ou por e-mail. Respondemos em horário comercial.</p>
     </div>
-    <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Ol%C3%A1%2C%20vou%20me%20mudar%20para%20Po%C3%A7os%20de%20Caldas%20e%20gostaria%20de%20ajuda%20para%20analisar%20um%20contrato%20de%20im%C3%B3vel." data-track="lp_pt_faixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.5 2.2 5 5 6.2l1.3-1.3 2 1-.3 1.6c-3.8.3-8.2-3.8-8.7-7.7L9.9 7l1 2z" fill="currentColor" stroke="none"/></svg> Falar pelo WhatsApp</a>
+    <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Ol%C3%A1%2C%20vou%20me%20mudar%20para%20Po%C3%A7os%20de%20Caldas%20e%20gostaria%20de%20ajuda%20para%20analisar%20um%20contrato%20de%20im%C3%B3vel." data-track="lp_prop_pt_faixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.5 2.2 5 5 6.2l1.3-1.3 2 1-.3 1.6c-3.8.3-8.2-3.8-8.7-7.7L9.9 7l1 2z" fill="currentColor" stroke="none"/></svg> Falar pelo WhatsApp</a>
   </div>
 </section>
 
-<section id="duvidas" class="section">
+<section id="faq" class="section">
   <div class="wrap">
     <div class="stack">
       <div class="eyebrow">Dúvidas</div>
@@ -547,11 +620,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   </div>
 </section>
 
-<section id="contato" class="section contact on-dark">
+<section id="contact" class="section contact on-dark">
   <div class="wrap">
     <div class="stack" style="gap:16px">
       <div class="eyebrow">Contato</div>
-      <h2>Envie o contrato ou <em>tire suas dúvidas.</em></h2>
+      <h2>Converse com os advogados ou <em>tire suas dúvidas.</em></h2>
       <p>Envie uma mensagem pelo WhatsApp ou por e-mail com o contrato ou um breve resumo da sua situação. Respondemos com o que precisamos e com a forma de ajudar.</p>
       <div class="btns">
         <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Ol%C3%A1%2C%20vou%20me%20mudar%20para%20Po%C3%A7os%20de%20Caldas%20e%20gostaria%20de%20ajuda%20para%20analisar%20um%20contrato%20de%20im%C3%B3vel." data-track="whatsapp_contato">
@@ -565,7 +638,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div><div class="label">E-mail</div><a href="mailto:contato@bentosilvafilho.com.br" data-track="email">contato@bentosilvafilho.com.br</a></div>
       <div><div class="label">Redes sociais</div><a href="https://www.instagram.com/bentosilvafilhoadv/" target="_blank" rel="noopener">Instagram @bentosilvafilhoadv</a><br><a href="https://www.facebook.com/bentosilvafilhoadv" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.linkedin.com/company/bentosilvafilhoadv/" target="_blank" rel="noopener">LinkedIn</a></div>
       <div><div class="label">Endereço</div>Av. Dr. David Benedito Ottoni, 645, sala 02<br>Jardim dos Estados · Poços de Caldas-MG<br><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+David+Benedito+Ottoni,+645,+Po%C3%A7os+de+Caldas+MG" target="_blank" rel="noopener" data-track="mapa">Ver no mapa</a></div>
-      <div><div class="label">Horário</div>Segunda a quinta, das 9h às 18h<br>Sexta, das 9h às 17h<br><small>Intervalo de almoço das 12h às 13h30</small></div>
+      <div><div class="label">Horário</div>Segunda a quinta, das 9h às 18h<br>Sexta, das 9h às 17h<br><small>Intervalo de almoço das 12h às 13h30 · horário de Brasília</small></div>
     </div>
   </div>
 </section>

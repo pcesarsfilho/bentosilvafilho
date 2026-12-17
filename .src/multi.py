@@ -11,12 +11,12 @@ VISA_EN_MSG = quote('Hello, I would like an initial assessment about residence b
 VISA_ES_MSG = quote('Hola, me gustaría una orientación inicial sobre residencia por inversión y naturalización brasileña.')
 
 LEGAL_ES = ('Despacho en sociedad de los abogados Paulo César Silva Filho, OAB/MG 210.883, titular de Paulo Cesar Filho Sociedade Individual de Advocacia '
-            '(CNPJ 66.440.951/0001-90; registro OAB/MG n.º 22.728), y Heloísa G. Bento Ferreira, OAB/MG 225.014 y OAB/SP 463.498. '
+            '(CNPJ, registro fiscal de empresas, n.º 66.440.951/0001-90; registro OAB/MG n.º 22.728), y Heloísa G. Bento Ferreira, OAB/MG 225.014 y OAB/SP 463.498. '
             'La sociedad unipersonal de abogados se constituye y rige conforme a los arts. 15 a 17 de la Ley n.º 8.906/1994 (Estatuto de la Abogacía), '
             'los arts. 37 a 43 del Reglamento General y el Provimento n.º 170/2016 del Consejo Federal de la OAB. Identificación divulgada conforme al art. 44 del '
             'Código de Ética y Disciplina de la OAB (Resolución CFOAB n.º 02/2015) y a los arts. 1, 3 y 4 del Provimento n.º 205/2021. '
             'Contenido meramente informativo: no sustituye el análisis individual de cada caso ni crea relación abogado-cliente, '
-            'que solo existe tras la contratación pactada por escrito. OAB es el Orden de los Abogados de Brasil.')
+            'que solo existe tras la contratación pactada por escrito. OAB: Ordem dos Advogados do Brasil, el Colegio de Abogados de Brasil.')
 
 def footer_es(extra_line):
     return footer(extra_line).replace('Poços de Caldas, Minas Gerais, Brazil', 'Poços de Caldas, Minas Gerais, Brasil').replace('Privacy policy (Portuguese)', 'Política de privacidad (en portugués)').replace(LEGAL_EN, LEGAL_ES)
@@ -487,6 +487,8 @@ write(URLS['prop']['es'].strip('/') + '/index.html', render(PROP_ES))
 write(URLS['visa']['pt'].strip('/') + '/index.html', render(VISA_PT))
 write(URLS['visa']['en'].strip('/') + '/index.html', render(VISA_EN))
 write(URLS['visa']['es'].strip('/') + '/index.html', render(VISA_ES))
+
+exec(compile(open(os.path.join(ROOT, '.src', 'visual.py'), encoding='utf-8').read(), 'visual.py', 'exec'))
 
 sm = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
 for fam in ('home', 'prop', 'visa'):

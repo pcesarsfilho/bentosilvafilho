@@ -113,12 +113,12 @@ EXTRA_CSS = r'''
 '''
 
 LEGAL_EN = ('Partnership practice of attorneys Paulo César Silva Filho, OAB/MG 210.883, owner of Paulo Cesar Filho Sociedade Individual de Advocacia '
-            '(CNPJ 66.440.951/0001-90; OAB/MG registration no. 22.728), and Heloísa G. Bento Ferreira, OAB/MG 225.014 and OAB/SP 463.498. '
+            '(company tax ID, CNPJ, no. 66.440.951/0001-90; OAB/MG registration no. 22.728), and Heloísa G. Bento Ferreira, OAB/MG 225.014 and OAB/SP 463.498. '
             'The sole-proprietorship law firm is incorporated and governed under arts. 15 to 17 of Law No. 8,906/1994 (Statute of the Bar), '
             'arts. 37 to 43 of the General Regulation and Provimento No. 170/2016 of the OAB Federal Council. Identification disclosed under art. 44 of the '
             'OAB Code of Ethics and Discipline (CFOAB Resolution No. 02/2015) and arts. 1, 3 and 4 of Provimento No. 205/2021. '
             'Informational content only: it does not replace the individual analysis of each case and does not create an attorney-client relationship, '
-            'which exists only after engagement is agreed in writing. OAB is the Brazilian Bar Association.')
+            'which exists only after engagement is agreed in writing. OAB: Ordem dos Advogados do Brasil, the Brazilian Bar Association.')
 
 def head(title, desc, canonical, alts_list=None, extra_ld='', og_img='/img/og.jpg', lang='en', locale='en_US'):
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s">\n' % (h, u) for h, u in (alts_list or []))
@@ -295,7 +295,7 @@ def build_home():
     R('<div class="eyebrow">O escritório</div>', '<div class="eyebrow">The firm</div>')
     R('Cada caso conduzido <em>de perto, do início ao fim.</em>', 'Every case handled <em>closely, from start to finish.</em>')
     R('O Bento &amp; Silva Filho Advogados reúne a atuação de Paulo César Silva Filho e Heloísa G. Bento Ferreira, advogados formados pela Pontifícia Universidade Católica de Minas Gerais, com escritório em Poços de Caldas-MG e inscrição na OAB de Minas Gerais e de São Paulo.',
-      'Bento &amp; Silva Filho Advogados brings together the practice of Paulo César Silva Filho and Heloísa G. Bento Ferreira, attorneys who graduated from the Pontifical Catholic University of Minas Gerais (PUC Minas). The firm is based in Poços de Caldas, Minas Gerais, and its attorneys are registered with the Brazilian Bar Association (OAB) in Minas Gerais and São Paulo.')
+      'Bento &amp; Silva Filho Advogados brings together the practice of Paulo César Silva Filho and Heloísa G. Bento Ferreira, attorneys who graduated from the Pontifical Catholic University of Minas Gerais (PUC Minas). The firm is based in Poços de Caldas, Minas Gerais, and its attorneys are registered with the Brazilian Bar Association (Ordem dos Advogados do Brasil, OAB) in Minas Gerais and São Paulo.')
     R('Cada caso é conduzido de perto pelos próprios advogados, desde a primeira conversa até o encerramento do processo. Explicamos com clareza cada etapa, os prazos e as possibilidades envolvidas, e mantemos o cliente informado sobre o andamento do seu caso.',
       'Each case is handled personally by the attorneys, from the first conversation to the end of the matter. We explain each step, the deadlines and the options involved in plain language, and we keep clients informed about the progress of their case.')
     R('O atendimento pode ser presencial, no escritório, ou on-line, por videochamada e WhatsApp, o que permite atender clientes de todo o Brasil.',
@@ -360,7 +360,7 @@ def build_home():
     R('<h3>Dr. Paulo César Silva Filho</h3>', '<h3>Paulo César Silva Filho</h3>')
     R('<p class="oab">Advogado · OAB/MG 210.883</p>', '<p class="oab">Attorney · OAB/MG 210.883</p>')
     R('Graduado em Direito pela PUC Minas, com pós-graduações em Advocacia Contenciosa Cível, Direito Processual Civil e Direito Público. Atua no Direito do Consumidor, Responsabilidade Civil, Sucessões, Contratos e Execuções. Preside a Comissão de Esportes e Lazer da 25ª Subseção da OAB/MG.',
-      'Law degree from PUC Minas, with postgraduate degrees in Civil Litigation, Civil Procedure and Public Law. Practices in Consumer Law, Civil Liability, Succession, Contracts and Enforcement. Chairs the Sports and Leisure Commission of the 25th Subsection of the Minas Gerais Bar (OAB/MG).')
+      'Law degree from PUC Minas, with postgraduate degrees in Civil Litigation, Civil Procedure and Public Law. Practices in Consumer Law, Civil Liability, Succession, Contracts and Enforcement. Chairs the Sports and Leisure Commission of the 25th Subsection of the Minas Gerais Section of the Brazilian Bar Association (OAB/MG).')
     R('<h3>Dr.ª Heloísa G. Bento Ferreira</h3>', '<h3>Heloísa G. Bento Ferreira</h3>')
     R('<p class="oab">Advogada · OAB/MG 225.014 · OAB/SP 463.498</p>', '<p class="oab">Attorney · OAB/MG 225.014 · OAB/SP 463.498</p>')
     R('Graduada em Direito pela PUC Minas, com pós-graduações em Direito e Processo do Trabalho, Direito Processual Civil e Direito Público. Responsável pelas áreas de Direito do Trabalho e Direito de Família no escritório. Secretária da OAB Jovem e Presidente da Comissão de Cidadania e Ação Social de São Sebastião da Grama-SP.',
@@ -448,7 +448,7 @@ def build_landing():
       </div>
       <ul class="chips">
         <li>Written report in English</li>
-        <li>Brazilian attorneys, OAB registered</li>
+        <li>Attorneys registered with the Brazilian Bar Association (OAB)</li>
         <li>Online or in person, calls with an interpreter if needed</li>
         <li>Scope and fee confirmed in writing first</li>
       </ul>

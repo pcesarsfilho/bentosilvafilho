@@ -419,6 +419,57 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .scope{font-size:.9rem;color:var(--text);max-width:80ch;margin:28px 0 0;border-left:3px solid var(--gold);padding:4px 0 4px 16px}
 .crumbs{font-size:.8rem;color:var(--muted);margin-bottom:6px}.crumbs a{color:var(--gold)}
 </style>
+<style>
+.hero-art{display:block}.hero-art svg{width:100%;height:auto;display:block;overflow:visible}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-ink);flex:none;background:var(--white)}
+.ic svg{width:24px;height:24px}
+.on-dark .ic{background:transparent;color:var(--gold)}
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:40px}
+.vcard{background:var(--white);padding:28px 26px;border-bottom:3px solid var(--gold);display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -22px rgba(14,27,51,.45)}
+.vcard h3{font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.2}
+.vcard p{margin:0;font-size:.95rem;color:var(--text)}
+.path-sec{background:var(--navy);color:var(--cream)}
+.path-sec h2{color:var(--white)}.path-sec h2 em{color:var(--gold)}
+.path{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.path::before{content:"";position:absolute;top:32px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.path li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.path .ic{width:64px;height:64px;background:var(--navy-deep);color:var(--gold);border-width:1.5px;position:relative}
+.path .ic svg{width:28px;height:28px}
+.path .n{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.path h3{font-size:1.2rem;color:var(--white);font-weight:600;line-height:1.2}
+.path p{margin:0;font-size:.85rem;color:var(--muted);max-width:22ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:56px;background:rgba(201,165,90,.35);border:1px solid rgba(201,165,90,.35)}
+.stat{background:var(--navy);padding:26px 22px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.5rem);color:var(--gold);line-height:1.05}
+.stat span{font-size:.84rem;color:var(--muted)}
+.path-note{font-size:.8rem;color:var(--muted);opacity:.85;margin:18px 0 0;max-width:90ch}
+.vsvc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 32px;margin-top:40px}
+.vsvc .it{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(201,165,90,.5)}
+.vsvc h3{font-size:1.25rem;font-weight:600;color:var(--navy);line-height:1.2;margin:2px 0 4px}
+.vsvc p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.vsteps::before{content:"";position:absolute;top:26px;left:26px;right:12%;height:1px;background:var(--gold)}
+.vsteps li{position:relative;display:flex;flex-direction:column;gap:10px}
+.vsteps h3{font-size:1.2rem;font-weight:600;color:var(--navy);line-height:1.2}
+.vsteps p{margin:0;font-size:.9rem;color:var(--text)}
+.vsteps small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.who{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:48px;align-items:center;margin-top:56px}
+.who figure{margin:0;position:relative}
+.who.wide{grid-template-columns:1.05fr .95fr}.who.wide img{aspect-ratio:4/3}
+.who img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;position:relative;z-index:1}
+.who figure::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--gold);z-index:0}
+.who .lead{font-size:1.05rem;color:var(--text);margin:8px 0 22px}
+.who .box{margin:0}
+.box li{list-style:none;display:flex;gap:10px;align-items:flex-start}
+.box ul{padding:0}
+.box li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A55A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.scope.small{font-size:.82rem;margin-top:36px}
+@media(max-width:900px){.vcards{grid-template-columns:1fr}.vsvc{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ .path{grid-template-columns:1fr;gap:22px;margin-top:36px}.path::before{top:10px;bottom:10px;left:31px;right:auto;width:1px;height:auto;background:var(--gold)}
+ .path li{flex-direction:row;align-items:flex-start;text-align:left;gap:18px}.path li>div{padding-top:8px}.path p{max-width:none}
+ .vsteps{grid-template-columns:1fr 1fr}.vsteps::before{display:none}.who{grid-template-columns:1fr;gap:40px}.who figure{max-width:420px}}
+@media(max-width:560px){.vsvc{grid-template-columns:1fr}.vsteps{grid-template-columns:1fr}.stat{padding:20px 16px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -450,19 +501,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="stack" style="gap:24px">
       <div class="eyebrow">Derecho inmobiliario · Poços de Caldas, Minas Gerais, Brasil</div>
       <h1>¿Alquila o compra un inmueble en Poços de Caldas? <em>Entienda el contrato antes de firmar.</em></h1>
-      <p>Apoyo jurídico para profesionales extranjeros, ingenieros, ejecutivos y familias que se trasladan a Poços de Caldas, incluidos quienes se suman a proyectos de minería, tierras raras, energía e industria de la región. Abogados brasileños revisan su contrato de alquiler o de compra y se lo explican en un informe escrito claro.</p>
+      <p>Para profesionales y familias que se trasladan a Poços de Caldas, incluidos quienes llegan por proyectos de minería, tierras raras, energía e industria. Abogados brasileños revisan su contrato de alquiler o de compra y se lo explican en un informe escrito.</p>
       <div class="btns">
         <a class="btn btn-gold" href="https://wa.me/5535988056692?text=Hola%2C%20me%20voy%20a%20mudar%20a%20Po%C3%A7os%20de%20Caldas%20y%20me%20gustar%C3%ADa%20ayuda%20para%20revisar%20un%20contrato%20de%20un%20inmueble." data-track="lp_prop_es_hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.5 2.2 5 5 6.2l1.3-1.3 2 1-.3 1.6c-3.8.3-8.2-3.8-8.7-7.7L9.9 7l1 2z" fill="currentColor" stroke="none"/></svg> Enviar mi contrato</a>
         <a class="btn btn-line" href="#process">Cómo funciona</a>
       </div>
       <ul class="chips">
         <li>Informe escrito en lenguaje claro</li>
-        <li>Abogados brasileños inscritos en la OAB</li>
+        <li>Abogados inscritos en el Colegio de Abogados de Brasil (OAB)</li>
         <li>En línea o presencial, con intérprete si es necesario</li>
-        <li>Alcance y honorarios confirmados por escrito antes de empezar</li>
       </ul>
     </div>
-    <img class="mono" src="/img/monograma.png" alt="Bento &amp; Silva Filho" width="340" height="340">
+    <div class="mono hero-art" role="img" aria-label="Ilustración: una casa, una llave, un contrato y la balanza de la justicia"><svg viewBox="-20 -20 380 380" width="340" height="340"><circle cx="170" cy="170" r="150" fill="none" stroke="#C9A55A" stroke-width="1.6"/><circle cx="170" cy="170" r="138" fill="none" stroke="#C9A55A" stroke-width=".7" opacity=".55"/><circle cx="170" cy="170" r="92" fill="#13244A" opacity=".55"/><g transform="translate(110 110) scale(5)" fill="none" stroke="#C9A55A" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></g><circle cx="266.4" cy="55.1" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(248.4 37.1) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></g><circle cx="221.3" cy="311.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(203.3 293.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></g><circle cx="22.3" cy="144.0" r="31" fill="#0A1426" stroke="#C9A55A" stroke-width="1.4"/><g transform="translate(4.3 126.0) scale(1.5)" fill="none" stroke="#F3EBDD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></g></svg></div>
   </div>
 </section>
 
@@ -472,11 +522,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Por qué importa</div>
       <h2>Los contratos inmobiliarios en Brasil <em>funcionan distinto</em></h2>
     </div>
-    <div class="cards3">
-      <div class="area"><h3>Todo está en portugués</h3><p>Su contrato de alquiler o de compra estará redactado en portugués, y los tribunales, notarías y registros brasileños trabajan en portugués. Una traducción informal puede perder matices jurídicos. Le explicamos qué significa realmente cada cláusula y qué le exige.</p></div>
-      <div class="area"><h3>La propiedad depende del registro</h3><p>Comprar un inmueble no termina al firmar ni al pagar. La propiedad se transfiere con la inscripción del título en el Registro de la Propiedad Inmueble (Cartório de Registro de Imóveis), y la mayoría de las compras requiere escritura pública (Código Civil, arts. 1.245 y 108). Revisamos los documentos antes de que comprometa dinero.</p></div>
-      <div class="area"><h3>El alquiler tiene su propia ley</h3><p>Los arrendamientos residenciales se rigen por la Ley n.º 8.245/1991 (Ley de Inquilinato, «Lei do Inquilinato»), que regula garantías, depósito, reajuste, rescisión y qué ocurre si el inmueble se vende durante el contrato. Los formularios estándar suelen incluir cláusulas que conviene negociar.</p></div>
+    <div class="vcards">
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span><h3>Todo está en portugués</h3><p>Contratos, notarías, registros y tribunales trabajan en portugués. Le explicamos qué le exige realmente cada cláusula.</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span><h3>La propiedad depende del registro</h3><p>Firmar y pagar no basta: el inmueble es suyo cuando el título se inscribe en el registro (Código Civil, art. 1.245).</p></div>
+      <div class="vcard"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg></span><h3>El alquiler tiene su propia ley</h3><p>La Ley de Inquilinato (Ley n.º 8.245/1991) regula garantías, reajuste, rescisión y la venta del inmueble alquilado.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="path" class="section path-sec on-dark">
+  <div class="wrap">
+    <div class="stack">
+      <div class="eyebrow">En la compra</div>
+      <h2>El inmueble es suyo <em>solo después del registro</em></h2>
+    </div>
+    <ol class="path">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span class="n">1</span></span><div><h3>Oferta y contrato</h3><p>Borrador del compromiso de compraventa (compromisso de compra e venda)</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg><span class="n">2</span></span><div><h3>Revisión jurídica</h3><p>Contrato, matrícula del inmueble y documentos del vendedor</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg><span class="n">3</span></span><div><h3>Firma</h3><p>Con las cláusulas ajustadas</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg><span class="n">4</span></span><div><h3>Escritura pública</h3><p>Exigida en la mayoría de las compras (Código Civil, art. 108)</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg><span class="n">5</span></span><div><h3>Registro</h3><p>En el Registro de la Propiedad Inmueble (Código Civil, art. 1.245)</p></div></li>
+    </ol>
+    <div class="stats">
+      <div class="stat"><b>1</b><span>sola modalidad de garantía por contrato de alquiler</span></div>
+      <div class="stat"><b>3 meses</b><span>límite del depósito en garantía en dinero</span></div>
+      <div class="stat"><b>2 a 3 días</b><span>hábiles para el informe, por lo general</span></div>
+      <div class="stat"><b>3 idiomas</b><span>portugués, inglés y español, con intérprete si es necesario</span></div>
+    </div>
+    <p class="path-note">Ley de Inquilinato (Ley n.º 8.245/1991), art. 37, párrafo único, y art. 38, § 2.º; Código Civil, arts. 108 y 1.245. El plazo del informe se cuenta desde los documentos completos y el pago. Contenido informativo.</p>
   </div>
 </section>
 
@@ -486,14 +559,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Servicios</div>
       <h2>Cómo podemos <em>ayudarle</em></h2>
     </div>
-    <div class="grid-areas">
-      <div class="area"><h3>Revisión de contratos de alquiler</h3><p>Alquileres residenciales, vivienda ofrecida por la empresa, garantías, depósito, reajuste, multas y cláusulas de rescisión.</p></div>
-      <div class="area"><h3>Revisión de contratos de compraventa</h3><p>Compromiso de compraventa, calendario de pagos, multas, escritura y financiación, con cambios recomendados.</p></div>
-      <div class="area"><h3>Revisión de la documentación del inmueble</h3><p>Matrícula, gravámenes, deudas, situación del condominio y fiscal, y documentos del vendedor.</p></div>
-      <div class="area"><h3>Inmuebles en construcción y lanzamientos</h3><p>Contratos con constructoras, retrasos en la entrega, cobros adicionales y resolución del contrato (distrato).</p></div>
-      <div class="area"><h3>Condominios</h3><p>Reglamento interno, cuotas del condominio, asambleas y conflictos con el condominio o los vecinos.</p></div>
-      <div class="area"><h3>Otras necesidades jurídicas</h3><p>Conflictos de consumo, contratos de trabajo según la ley laboral brasileña, testamentos y sucesión de bienes en Brasil, y derecho de familia.</p></div>
+    <div class="vsvc">
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><div><h3>Contrato de alquiler</h3><p>Garantías, depósito, reajuste, multas y rescisión.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg></span><div><h3>Contrato de compraventa</h3><p>Compromiso de compraventa, pagos, multas y escritura.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></svg></span><div><h3>Documentación del inmueble</h3><p>Matrícula, gravámenes, deudas, condominio y documentos del vendedor.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></span><div><h3>Inmuebles en construcción</h3><p>Contratos con constructoras, retrasos en la entrega y resolución (distrato).</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span><div><h3>Condominio</h3><p>Reglamento, cuotas, asambleas y conflictos con vecinos.</p></div></div>
+      <div class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><div><h3>Otras necesidades</h3><p>Consumo, trabajo, familia y sucesiones.</p></div></div>
     </div>
+    <p class="scope">También atendemos visas, residencia por inversión y naturalización: vea <a href="/es/visa-dorada-ciudadania-brasilena-abogado/">nuestra página específica</a>.</p>
   </div>
 </section>
 
@@ -503,30 +577,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="eyebrow">Cómo funciona</div>
       <h2>De sus documentos a una <em>respuesta clara</em></h2>
     </div>
-    <ol class="steps">
-      <li><h3>Envíe sus documentos</h3><p>Por WhatsApp o correo electrónico. Los originales en portugués sirven, y se aceptan fotos legibles.</p></li>
-      <li><h3>Alcance y honorarios por escrito</h3><p>Le decimos qué hace falta y confirmamos el alcance y el honorario antes de iniciar cualquier trabajo.</p></li>
-      <li><h3>Informe escrito</h3><p>Un abogado analiza los documentos y entrega un informe con un resumen de riesgos y cambios recomendados, normalmente de 2 a 3 días hábiles después de recibir los documentos completos y el pago.</p></li>
-      <li><h3>Preguntas y próximos pasos</h3><p>Respondemos sus preguntas, apoyamos la negociación si lo desea y lo orientamos hasta la firma y el registro.</p></li>
+    <ol class="vsteps">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg></span><small>Paso 1</small><h3>Envíe sus documentos</h3><p>Por WhatsApp o correo electrónico; sirven fotos.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg></span><small>Paso 2</small><h3>Alcance por escrito</h3><p>Alcance y honorario confirmados antes de empezar.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></svg></span><small>Paso 3</small><h3>Informe escrito</h3><p>Riesgos y cambios recomendados, en general en 2 a 3 días hábiles.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><small>Paso 4</small><h3>Próximos pasos</h3><p>Apoyo en la negociación, la firma y el registro.</p></li>
     </ol>
-    <div class="two">
-      <div class="plain">
-        <div class="eyebrow" style="margin-bottom:10px">A quién va dirigido</div>
-        <p>Ingenieros, geólogos, ejecutivos, consultores y personal técnico que se trasladan a Poços de Caldas por proyectos de minería, tierras raras, energía e industria, sus familias, y equipos de RR. HH. o de movilidad que necesitan una explicación independiente del contrato antes de que el recién llegado lo firme.</p>
-        <p>Ya sea un alquiler para el primer año, la compra de una vivienda o una inversión, el objetivo es el mismo: que sepa qué está firmando y qué hacer si algo sale mal.</p>
-      </div>
-      <div class="box">
-        <h3>Qué enviarnos</h3>
-        <ul>
-          <li>El borrador del contrato (PDF o fotos legibles)</li>
-          <li>En una compra: la matrícula del inmueble, si la tiene</li>
-          <li>Los datos de su pasaporte y su CPF, si ya lo tiene</li>
-          <li>Datos del arrendador o del vendedor y los mensajes con la inmobiliaria</li>
-          <li>¿No sabe qué tiene? Envíenos lo que tenga y le diremos qué más hace falta.</li>
-        </ul>
+    <div class="who wide">
+      <figure><img src="/img/escritorio-1.jpg" alt="Paulo César Silva Filho y Heloísa G. Bento Ferreira en el despacho, en Poços de Caldas" loading="lazy" width="1200" height="900"></figure>
+      <div>
+        <div class="eyebrow">A quién va dirigido</div>
+        <p class="lead">Ingenieros, ejecutivos, consultores, sus familias y equipos de recursos humanos que llegan a Poços de Caldas por proyectos de minería, tierras raras, energía e industria.</p>
+        <div class="box">
+          <h3>Qué enviarnos</h3>
+          <ul>
+          <li>El borrador del contrato (PDF o fotos)</li>
+          <li>En una compra, la matrícula del inmueble, si la tiene</li>
+          <li>Pasaporte y, si lo tiene, su número de contribuyente brasileño (CPF)</li>
+          <li>Datos del arrendador o del vendedor</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <p class="scope">Alcance: ejercemos derecho brasileño. No prestamos asesoría tributaria ni contable. Para visas, residencia por inversión y naturalización, vea <a href="/es/visa-dorada-ciudadania-brasilena-abogado/">nuestra página específica</a>. El contrato en portugués es el documento que rige; nuestro informe es una explicación del mismo, no una traducción oficial ni jurada.</p>
+    <p class="scope small">Ejercemos derecho brasileño y no prestamos asesoría tributaria ni contable. El contrato en portugués es el que rige; nuestro informe lo explica y no es una traducción jurada. Contenido informativo.</p>
   </div>
 </section>
 
@@ -587,7 +660,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <p>Bento &amp; Silva Filho Advogados · Av. Dr. David Benedito Ottoni, 645, sala 02 · Jardim dos Estados · Poços de Caldas, Minas Gerais, Brasil</p>
     <p><a href="/politica-de-privacidade.html" lang="pt-BR">Política de privacidad (en portugués)</a> · <a href="/politica-de-privacidade.html#cookies" data-cookies lang="pt-BR">Cookies</a> · <a href="https://www.instagram.com/bentosilvafilhoadv/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/bentosilvafilhoadv" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/bentosilvafilhoadv/" target="_blank" rel="noopener">LinkedIn</a></p>
     <p class="guides">Más sobre el despacho: <a href="/es/">Bento &amp; Silva Filho Advogados</a> · <a href="/es/visa-dorada-ciudadania-brasilena-abogado/">Residencia por inversión y ciudadanía brasileña</a></p>
-    <p class="legal">Despacho en sociedad de los abogados Paulo César Silva Filho, OAB/MG 210.883, titular de Paulo Cesar Filho Sociedade Individual de Advocacia (CNPJ 66.440.951/0001-90; registro OAB/MG n.º 22.728), y Heloísa G. Bento Ferreira, OAB/MG 225.014 y OAB/SP 463.498. La sociedad unipersonal de abogados se constituye y rige conforme a los arts. 15 a 17 de la Ley n.º 8.906/1994 (Estatuto de la Abogacía), los arts. 37 a 43 del Reglamento General y el Provimento n.º 170/2016 del Consejo Federal de la OAB. Identificación divulgada conforme al art. 44 del Código de Ética y Disciplina de la OAB (Resolución CFOAB n.º 02/2015) y a los arts. 1, 3 y 4 del Provimento n.º 205/2021. Contenido meramente informativo: no sustituye el análisis individual de cada caso ni crea relación abogado-cliente, que solo existe tras la contratación pactada por escrito. OAB es el Orden de los Abogados de Brasil.</p>
+    <p class="legal">Despacho en sociedad de los abogados Paulo César Silva Filho, OAB/MG 210.883, titular de Paulo Cesar Filho Sociedade Individual de Advocacia (CNPJ, registro fiscal de empresas, n.º 66.440.951/0001-90; registro OAB/MG n.º 22.728), y Heloísa G. Bento Ferreira, OAB/MG 225.014 y OAB/SP 463.498. La sociedad unipersonal de abogados se constituye y rige conforme a los arts. 15 a 17 de la Ley n.º 8.906/1994 (Estatuto de la Abogacía), los arts. 37 a 43 del Reglamento General y el Provimento n.º 170/2016 del Consejo Federal de la OAB. Identificación divulgada conforme al art. 44 del Código de Ética y Disciplina de la OAB (Resolución CFOAB n.º 02/2015) y a los arts. 1, 3 y 4 del Provimento n.º 205/2021. Contenido meramente informativo: no sustituye el análisis individual de cada caso ni crea relación abogado-cliente, que solo existe tras la contratación pactada por escrito. OAB: Ordem dos Advogados do Brasil, el Colegio de Abogados de Brasil.</p>
   </div>
 </footer>
 <div class="fab" id="fab">
