@@ -267,7 +267,7 @@ def build_home():
     R('Cada caso é conduzido de perto pelos próprios advogados, desde a primeira conversa até o encerramento do processo. Explicamos com clareza cada etapa, os prazos e as possibilidades envolvidas, e mantemos o cliente informado sobre o andamento do seu caso.',
       'Each case is handled personally by the attorneys, from the first conversation to the end of the matter. We explain each step, the deadlines and the options involved in plain language, and we keep clients informed about the progress of their case.')
     R('O atendimento pode ser presencial, no escritório, ou on-line, por videochamada e WhatsApp, o que permite atender clientes de todo o Brasil.',
-      'Clients can meet us in person at our office or online, by video call, WhatsApp and e-mail, which allows us to serve clients anywhere in Brazil and abroad.')
+      'Clients can meet us in person at our office or online, by WhatsApp and e-mail, which allows us to serve clients anywhere in Brazil and abroad. Calls can be arranged, with an interpreter if needed.')
     R('alt="Paulo César Silva Filho e Heloísa G. Bento Ferreira no escritório"', 'alt="Paulo César Silva Filho and Heloísa G. Bento Ferreira at the office"')
     R('aria-label="Fotos dos advogados no escritório"', 'aria-label="Photos of the attorneys at the office"')
     R('alt="Paulo César Silva Filho e Heloísa G. Bento Ferreira"', 'alt="Paulo César Silva Filho and Heloísa G. Bento Ferreira"')
@@ -418,7 +418,7 @@ def build_landing():
       <ul class="chips">
         <li>Written report in English</li>
         <li>Brazilian attorneys, OAB registered</li>
-        <li>Online or in person</li>
+        <li>Online or in person, calls with an interpreter if needed</li>
         <li>Scope and fee confirmed in writing first</li>
       </ul>
     </div>
