@@ -63,15 +63,16 @@ def miolo(n,tot,num,titulo,texto,lei,icon,dark,extra=''):
 <div class=p style='font-size:35px;margin-top:40px;color:{mut}'>{texto}</div>
 {f"<div class=lei>{lei}</div>" if lei else ""}{extra}</div>{foot(dark)}"""
     return page(W,H,bg,b,fg)
-def final(n,tot,titulo,texto,e=False):
-    b=f"""{ecom(True,110,60,1150,.08) if e else ''}<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
+def final(n,tot,titulo,texto,e=False,dark=True):
+    bg,fg,mut,mono=(N,C,'#C9CCD6',MONOD) if dark else (C,N,'#3B4256',MONOC)
+    b=f"""{ecom(dark,110,60,1150,.08 if dark else .13) if e else ''}<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
 <div style='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 130px;margin-top:-80px'>
-<img src='{MONOD}' style='width:190px'>
-<div class=t style='font-size:80px;margin-top:56px;color:{C}'>{titulo}</div>
-<div class=p style='font-size:30px;margin-top:34px;color:#C9CCD6'>{texto}</div>
-<div style='margin-top:56px;font-family:CG;font-weight:500;font-size:44px;letter-spacing:.08em;color:{C}'>BENTO <span style='color:{G};font-style:italic'>&amp;</span> SILVA FILHO</div>
-<div style='font-family:Mo;font-size:17px;letter-spacing:.5em;color:{G};margin-top:10px'>ADVOGADOS</div></div>{foot(True)}"""
-    return page(W,H,N,b,C)
+<img src='{mono}' style='width:190px'>
+<div class=t style='font-size:80px;margin-top:56px;color:{fg}'>{titulo}</div>
+<div class=p style='font-size:30px;margin-top:34px;color:{mut}'>{texto}</div>
+<div style='margin-top:56px;font-family:CG;font-weight:500;font-size:44px;letter-spacing:.08em;color:{fg}'>BENTO <span style='color:{G};font-style:italic'>&amp;</span> SILVA FILHO</div>
+<div style='font-family:Mo;font-size:17px;letter-spacing:.5em;color:{G if dark else '#8F7238'};margin-top:10px'>ADVOGADOS</div></div>{foot(dark)}"""
+    return page(W,H,bg,b,fg)
 def chips(items,dark):
     bd='rgba(197,160,99,.55)'; fg=C if dark else N
     return "<div style='display:flex;flex-wrap:wrap;gap:16px;margin-top:46px'>"+"".join(f"<span style='border:1.5px solid {bd};border-radius:40px;padding:14px 28px;font-family:Mo;font-size:26px;color:{fg}'>{i}</span>" for i in items)+"</div>"
