@@ -37,17 +37,17 @@ CSS=fonts+f"""*{{margin:0;padding:0;box-sizing:border-box}}body{{position:relati
 """
 def page(w,h,bg,body,fg):
     return f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class='{'claro' if bg==C else 'escuro'}' style='width:{w}px;height:{h}px;background:{bg};color:{fg}'>{body}</body></html>"
-def ecom(dark,top=40,right=-70,size=1100):
+def ecom(dark,top=40,right=-70,size=1100,op=None):
     # "&" da marca, grande e discreto ao fundo (Cormorant Garamond itálico, o mesmo do título do site)
-    return f"<div style='position:absolute;right:{right}px;top:{top}px;font-family:CG;font-style:italic;font-weight:500;font-size:{size}px;line-height:1;color:{G};opacity:{.16 if dark else .18}'>&amp;</div>"
+    return f"<div style='position:absolute;right:{right}px;top:{top}px;font-family:CG;font-style:italic;font-weight:500;font-size:{size}px;line-height:1;color:{G};opacity:{op or (.16 if dark else .18)}'>&amp;</div>"
 def foot(dark):
     return f"<div class=ft><i></i><b>@bentosilvafilhoadv</b><s style='color:{'#B9BCC6' if dark else '#5B6274'}'>POÇOS DE CALDAS · MG</s></div>"
 W,H=1080,1440
-def capa(n,tot,eb,titulo,sub,icon,swipe=True,dark=True):
+def capa(n,tot,eb,titulo,sub,icon,swipe=True,dark=True,fundo='e'):
     bg,fg,mut,mono,ic=(N,C,'#C9CCD6',MONOD,C) if dark else (C,N,'#3B4256',MONOC,N)
     b=f"""<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
 <img src='{mono}' style='position:absolute;left:96px;top:96px;width:120px'>
-{ecom(dark)}
+{ecom(dark) if fundo=='e' else f"<div style='position:absolute;right:-120px;top:330px;opacity:.07'>{big(icon,760,ic,.7)}</div>"}
 <div style='position:absolute;left:96px;right:96px;top:420px'><div class=eb>{eb}</div>
 <div class=t style='font-size:104px;margin-top:34px;color:{fg}'>{titulo}</div>
 <div class=p style='font-size:31px;margin-top:40px;color:{mut};max-width:800px'>{sub}</div></div>
@@ -63,8 +63,8 @@ def miolo(n,tot,num,titulo,texto,lei,icon,dark,extra=''):
 <div class=p style='font-size:35px;margin-top:40px;color:{mut}'>{texto}</div>
 {f"<div class=lei>{lei}</div>" if lei else ""}{extra}</div>{foot(dark)}"""
     return page(W,H,bg,b,fg)
-def final(n,tot,titulo,texto):
-    b=f"""<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
+def final(n,tot,titulo,texto,e=False):
+    b=f"""{ecom(True,110,60,1150,.08) if e else ''}<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
 <div style='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 130px;margin-top:-80px'>
 <img src='{MONOD}' style='width:190px'>
 <div class=t style='font-size:80px;margin-top:56px;color:{C}'>{titulo}</div>

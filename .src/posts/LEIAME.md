@@ -2,7 +2,7 @@
 
 Padrão desde 19/11/2026: feed em 1080x1440 (3:4), capas de Reels em 1080x1920. Azul-marinho #0A1326, dourado #C5A063, creme #F4F0E5; filete dourado a 48px da borda.
 
-Tipografia (desde 22/12/2026, orientação do Dr. Paulo): **Spectral** nos títulos, com o destaque em itálico dourado (`<em>`) na maioria das artes, salvo quando não couber; **Montserrat** nos textos pequenos; **Cormorant Garamond** só na marca ("BENTO & SILVA FILHO" e o "&" grande ao fundo das capas). Crimson Pro e Poppins não são mais usadas. Vale para artes NOVAS: não refazer posts publicados, destaques nem artes já prontas ou agendadas. O site não muda (Cormorant Garamond e Montserrat).
+Tipografia (desde 22/12/2026, orientação do Dr. Paulo): **Spectral** nos títulos, com o destaque em itálico dourado (`<em>`) na maioria das artes, salvo quando não couber; **Montserrat** nos textos pequenos; **Cormorant Garamond** só na marca ("BENTO & SILVA FILHO" e o "&" grande ao fundo). Uso do "&" ao fundo: elemento de marca, frequente mas não em todas as artes; em cada 3 capas sem foto, cerca de 2 levam o "&" ("fundo":"e") e 1 leva o ícone do tema ("fundo":"icone"). Quando a capa for com foto ou com ícone, a tela final pode levar o "&" ("e":true). No máximo 2 telas com "&" por carrossel. Crimson Pro e Poppins não são mais usadas. Vale para artes NOVAS: não refazer posts publicados, destaques nem artes já prontas ou agendadas. O site não muda (Cormorant Garamond e Montserrat).
 
 Uso:
 
