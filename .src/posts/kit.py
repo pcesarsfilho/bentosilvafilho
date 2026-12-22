@@ -3,13 +3,15 @@ Uso: python3 render.py spec.json <pasta_saida>. Ver LEIAME.md."""
 import base64,sys,os
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0,os.path.join(ROOT,'.src','lp')); from vis import IC
-F=os.path.join(HERE,'node_modules','@fontsource')
+F=os.path.join(HERE,'assets','fonts')  # fontes no repositório: Spectral (títulos), Montserrat (textos), Cormorant Garamond (só a marca e o &)
 def ff(p): return 'data:font/woff2;base64,'+base64.b64encode(open(p,'rb').read()).decode()
 fonts=''
 for w,s in [(400,'normal'),(500,'normal'),(400,'italic'),(500,'italic'),(600,'normal')]:
-    fonts+=f"@font-face{{font-family:Cr;font-weight:{w};font-style:{s};src:url({ff(f'{F}/crimson-pro/files/crimson-pro-latin-{w}-{s}.woff2')})}}"
+    fonts+=f"@font-face{{font-family:Sp;font-weight:{w};font-style:{s};size-adjust:95%;src:url({ff(f'{F}/spectral-latin-{w}-{s}.woff2')})}}"
 for w in (300,400,500,600):
-    fonts+=f"@font-face{{font-family:Po;font-weight:{w};src:url({ff(f'{F}/poppins/files/poppins-latin-{w}-normal.woff2')})}}"
+    fonts+=f"@font-face{{font-family:Mo;font-weight:{w};src:url({ff(f'{F}/montserrat-latin-{w}-normal.woff2')})}}"
+for s in ('normal','italic'):
+    fonts+=f"@font-face{{font-family:CG;font-weight:500;font-style:{s};src:url({ff(f'{F}/cormorant-garamond-latin-500-{s}.woff2')})}}"
 def b64(p,m): return f'data:{m};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 MONOD=b64(os.path.join(HERE,'assets','mono-escuro.svg'),'image/svg+xml')
 MONOC=b64(os.path.join(HERE,'assets','mono-claro.svg'),'image/svg+xml')
@@ -18,22 +20,26 @@ FOTO={k:b64(os.path.join(ROOT,'img',k+'.jpg'),'image/jpeg') for k in ('paulo','h
 N,G,C='#0A1326','#C5A063','#F4F0E5'
 def big(icon,size,color,sw=1.2):
     return IC[icon].replace('<svg ',f'<svg style="width:{size}px;height:{size}px;color:{color}" ').replace('stroke-width="1.8"',f'stroke-width="{sw}"')
-CSS=fonts+f"""*{{margin:0;padding:0;box-sizing:border-box}}body{{position:relative;overflow:hidden;font-family:Po;-webkit-font-smoothing:antialiased}}
+CSS=fonts+f"""*{{margin:0;padding:0;box-sizing:border-box}}body{{position:relative;overflow:hidden;font-family:Mo;-webkit-font-smoothing:antialiased}}
 .fr{{position:absolute;inset:48px;border:1.5px solid {G};pointer-events:none}}
-.eb{{font-family:Po;font-weight:500;font-size:22px;letter-spacing:.42em;color:{G}}}
-.t{{font-family:Cr;font-weight:500;line-height:1.04;letter-spacing:-.005em}}
+.eb{{font-family:Mo;font-weight:500;font-size:22px;letter-spacing:.42em;color:{G}}}
+.t{{font-family:Sp;font-weight:500;line-height:1.1;text-wrap:balance;letter-spacing:-.005em}}
 .t em{{font-style:italic;color:{G}}}
-.p{{font-family:Po;font-weight:300;line-height:1.55}}
-.cnt{{position:absolute;top:84px;right:92px;font-family:Po;font-weight:500;font-size:20px;letter-spacing:.2em}}
+.claro .t em{{color:#A88545}}.claro .eb{{color:#8F7238}}
+.p{{font-family:Mo;font-weight:300;line-height:1.55}}
+.cnt{{position:absolute;top:84px;right:92px;font-family:Mo;font-weight:500;font-size:20px;letter-spacing:.2em}}
 .ft{{position:absolute;left:0;right:0;bottom:86px;text-align:center}}
 .ft i{{display:block;width:110px;height:2px;background:{G};margin:0 auto 22px}}
-.ft b{{display:block;font-family:Po;font-weight:400;font-size:26px;color:{G};letter-spacing:.04em}}
-.ft s{{display:block;text-decoration:none;font-family:Po;font-size:16px;letter-spacing:.38em;margin-top:8px}}
-.lei{{font-family:Po;font-weight:500;font-size:20px;letter-spacing:.12em;color:{G};margin-top:34px}}
-.sw{{position:absolute;right:96px;bottom:92px;font-family:Po;font-weight:500;font-size:20px;letter-spacing:.24em;color:{G}}}
+.ft b{{display:block;font-family:Mo;font-weight:400;font-size:26px;color:{G};letter-spacing:.04em}}
+.ft s{{display:block;text-decoration:none;font-family:Mo;font-size:16px;letter-spacing:.38em;margin-top:8px}}
+.lei{{font-family:Mo;font-weight:500;font-size:20px;letter-spacing:.12em;color:{G};margin-top:34px}}
+.sw{{position:absolute;right:96px;bottom:92px;font-family:Mo;font-weight:500;font-size:20px;letter-spacing:.24em;color:{G}}}
 """
 def page(w,h,bg,body,fg):
-    return f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body style='width:{w}px;height:{h}px;background:{bg};color:{fg}'>{body}</body></html>"
+    return f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class='{'claro' if bg==C else 'escuro'}' style='width:{w}px;height:{h}px;background:{bg};color:{fg}'>{body}</body></html>"
+def ecom(dark,top=40,right=-70,size=1100):
+    # "&" da marca, grande e discreto ao fundo (Cormorant Garamond itálico, o mesmo do título do site)
+    return f"<div style='position:absolute;right:{right}px;top:{top}px;font-family:CG;font-style:italic;font-weight:500;font-size:{size}px;line-height:1;color:{G};opacity:{.16 if dark else .18}'>&amp;</div>"
 def foot(dark):
     return f"<div class=ft><i></i><b>@bentosilvafilhoadv</b><s style='color:{'#B9BCC6' if dark else '#5B6274'}'>POÇOS DE CALDAS · MG</s></div>"
 W,H=1080,1440
@@ -41,7 +47,7 @@ def capa(n,tot,eb,titulo,sub,icon,swipe=True,dark=True):
     bg,fg,mut,mono,ic=(N,C,'#C9CCD6',MONOD,C) if dark else (C,N,'#3B4256',MONOC,N)
     b=f"""<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
 <img src='{mono}' style='position:absolute;left:96px;top:96px;width:120px'>
-<div style='position:absolute;right:-120px;top:330px;opacity:.07'>{big(icon,760,ic,.7)}</div>
+{ecom(dark)}
 <div style='position:absolute;left:96px;right:96px;top:420px'><div class=eb>{eb}</div>
 <div class=t style='font-size:104px;margin-top:34px;color:{fg}'>{titulo}</div>
 <div class=p style='font-size:31px;margin-top:40px;color:{mut};max-width:800px'>{sub}</div></div>
@@ -51,7 +57,7 @@ def miolo(n,tot,num,titulo,texto,lei,icon,dark,extra=''):
     bg,fg,mut=(N,C,'#C9CCD6') if dark else (C,N,'#3B4256')
     b=f"""<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
 <div style='position:absolute;left:96px;top:140px'><div style='width:150px;height:150px;border-radius:50%;border:1.5px solid {G};display:flex;align-items:center;justify-content:center'>{big(icon,72,G,1.5)}</div></div>
-<div style='position:absolute;right:96px;top:120px;font-family:Cr;font-style:italic;font-size:230px;line-height:1;color:{G};opacity:.35'>{num}</div>
+<div style='position:absolute;right:96px;top:120px;font-family:Sp;font-style:italic;font-size:230px;line-height:1;color:{G};opacity:.35'>{num}</div>
 <div style='position:absolute;left:96px;right:96px;top:360px'>
 <div class=t style='font-size:92px;color:{fg}'>{titulo}</div>
 <div class=p style='font-size:35px;margin-top:40px;color:{mut}'>{texto}</div>
@@ -63,15 +69,15 @@ def final(n,tot,titulo,texto):
 <img src='{MONOD}' style='width:190px'>
 <div class=t style='font-size:80px;margin-top:56px;color:{C}'>{titulo}</div>
 <div class=p style='font-size:30px;margin-top:34px;color:#C9CCD6'>{texto}</div>
-<div style='margin-top:56px;font-family:Cr;font-size:40px;letter-spacing:.08em;color:{C}'>BENTO <span style='color:{G};font-style:italic'>&amp;</span> SILVA FILHO</div>
-<div style='font-family:Po;font-size:17px;letter-spacing:.5em;color:{G};margin-top:10px'>ADVOGADOS</div></div>{foot(True)}"""
+<div style='margin-top:56px;font-family:CG;font-weight:500;font-size:44px;letter-spacing:.08em;color:{C}'>BENTO <span style='color:{G};font-style:italic'>&amp;</span> SILVA FILHO</div>
+<div style='font-family:Mo;font-size:17px;letter-spacing:.5em;color:{G};margin-top:10px'>ADVOGADOS</div></div>{foot(True)}"""
     return page(W,H,N,b,C)
 def chips(items,dark):
     bd='rgba(197,160,99,.55)'; fg=C if dark else N
-    return "<div style='display:flex;flex-wrap:wrap;gap:16px;margin-top:46px'>"+"".join(f"<span style='border:1.5px solid {bd};border-radius:40px;padding:14px 28px;font-family:Po;font-size:26px;color:{fg}'>{i}</span>" for i in items)+"</div>"
+    return "<div style='display:flex;flex-wrap:wrap;gap:16px;margin-top:46px'>"+"".join(f"<span style='border:1.5px solid {bd};border-radius:40px;padding:14px 28px;font-family:Mo;font-size:26px;color:{fg}'>{i}</span>" for i in items)+"</div>"
 def duas(a,b,dark):
     fg=C if dark else N; bx='rgba(244,240,229,.06)' if dark else 'rgba(10,19,38,.05)'
-    cell=lambda t,d:f"<div style='flex:1;background:{bx};border-top:3px solid {G};padding:30px 30px 34px'><div style='font-family:Cr;font-size:44px;color:{G};font-style:italic'>{t}</div><div style='font-family:Po;font-weight:300;font-size:27px;line-height:1.45;margin-top:12px;color:{fg}'>{d}</div></div>"
+    cell=lambda t,d:f"<div style='flex:1;background:{bx};border-top:3px solid {G};padding:30px 30px 34px'><div style='font-family:Sp;font-size:44px;color:{G};font-style:italic'>{t}</div><div style='font-family:Mo;font-weight:300;font-size:27px;line-height:1.45;margin-top:12px;color:{fg}'>{d}</div></div>"
     return f"<div style='display:flex;gap:22px;margin-top:50px'>{cell(*a)}{cell(*b)}</div>"
 def conheca_capa(foto,nome,eb='CONHEÇA'):
     b=f"""<img src='{foto}' style='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%'>
@@ -93,7 +99,7 @@ def conheca_bio(nome,oab,form,atua,l1='FORMAÇÃO',l2='ATUAÇÃO'):
 def conheca_fim(frase,assin,n=3,tot=3):
     b=f"""<div class=fr></div><div class=cnt style='color:{G}'>{n}/{tot}</div>
 <div style='position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 120px;margin-top:-60px'>
-<div style='font-family:Cr;font-size:220px;line-height:.6;color:{G};height:90px'>“</div>
+<div style='font-family:Sp;font-size:220px;line-height:.6;color:{G};height:90px'>“</div>
 <div class=t style='font-size:66px;color:{C};font-style:italic;font-weight:400'>{frase}</div>
 <div class=eb style='margin-top:44px;font-size:19px'>{assin}</div></div>{foot(True)}"""
     return page(W,H,N,b,C)
@@ -106,7 +112,7 @@ def capa_reels(eb,titulo,lei,adv,icon,dark):
 <div style='position:absolute;left:96px;right:96px;top:1100px'><div class=eb>{eb}</div>
 <div class=t style='font-size:96px;margin-top:30px;color:{fg}'>{titulo}</div>
 <div style='width:110px;height:2px;background:{G};margin:46px 0 26px'></div>
-<div style='display:flex;justify-content:space-between;font-family:Po;font-size:22px;letter-spacing:.06em'><span style='color:{G}'>{lei}</span><span style='letter-spacing:.2em;color:{'#C9CCD6' if dark else '#5B6274'}'>{adv}</span></div></div>"""
+<div style='display:flex;justify-content:space-between;font-family:Mo;font-size:22px;letter-spacing:.06em'><span style='color:{G}'>{lei}</span><span style='letter-spacing:.2em;color:{'#C9CCD6' if dark else '#5B6274'}'>{adv}</span></div></div>"""
     return page(1080,1920,bg,b,fg)
 
 def foto_area(n,tot,foto,eb,titulo,texto,pos='center 25%',swipe=False):
