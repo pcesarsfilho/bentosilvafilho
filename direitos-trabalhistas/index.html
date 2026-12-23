@@ -117,8 +117,8 @@ var D=document,F=D.getElementById('f'),s=[].slice.call(F.querySelectorAll('field
 var AD=[{n:'Dr. Paulo',a:'o Dr. Paulo',w:'5535988056692',f:'/direitos-trabalhistas/img/paulo.jpg'},{n:'Dra. Heloísa',a:'a Dra. Heloísa',w:'5519982684698',f:'/direitos-trabalhistas/img/heloisa.jpg'}];
 function ler(st,k){try{return st.getItem(k)}catch(e){return null}}function gravar(st,k,v){try{st.setItem(k,v)}catch(e){}}
 /* Sorteio meio a meio, feito no aparelho do visitante, em qualquer dia e horário. A escolha da pessoa sempre prevalece. */
-var jf=ler(localStorage,'bsf_trab_adv'),se=ler(sessionStorage,'bsf_trab_vez'),q=/^[01]$/.test(se)?+se:/^[01]$/.test(jf)?+jf:Math.random()<.5?1:0;
-gravar(sessionStorage,'bsf_trab_vez',q);
+var jf=ler(localStorage,'bsf_trab_adv'),se=ler(sessionStorage,'bsf_trab_vez'),q=/^[01]$/.test(se)?+se:/^[01]$/.test(jf)?+jf:/^[01]$/.test(ler(localStorage,'bsf_trab_sorteio'))?+ler(localStorage,'bsf_trab_sorteio'):Math.random()<.5?1:0;
+gravar(sessionStorage,'bsf_trab_vez',q);gravar(localStorage,'bsf_trab_sorteio',q);
 /* Origem: A = anúncio, S = site. Número: 1 formulário, 2 contato direto. */
 var or=/[?&](gclid|gbraid|wbraid)=|utm_medium=cpc/i.test(location.search)?'A':ler(sessionStorage,'bsf_trab_or')||'S';gravar(sessionStorage,'bsf_trab_or',or);
 var M='';
@@ -126,7 +126,7 @@ function lk(t,n){return 'https://wa.me/'+AD[q].w+'?text='+encodeURIComponent('Ol
 function pinta(){all('.ai').forEach(function(e){e.src=AD[q].f});all('.an').forEach(function(e){e.textContent=AD[q].a});
 all('.wz').forEach(function(a){a.href=lk('Vim pela página trabalhista e quero contar o que aconteceu no meu trabalho.',2)});
 all('.troca').forEach(function(b){b.textContent='Prefiro falar com '+AD[1-q].a});if(M){$('en').href=lk(M,1)}}
-function fixa(n){q=n;gravar(sessionStorage,'bsf_trab_vez',q);pinta()}
+function fixa(n){q=n;gravar(sessionStorage,'bsf_trab_vez',q);gravar(localStorage,'bsf_trab_sorteio',q);pinta()}
 all('.troca').forEach(function(b){b.onclick=function(){fixa(1-q);ev('troca_advogado',{advogado:q?'heloisa':'paulo'})}});
 /* Botões de 'Quem vai te atender': cada um abre o WhatsApp do advogado escolhido */
 all('.esc-adv').forEach(function(a){var n=+a.dataset.q;a.href=(function(){var g=q;q=n;var u=lk('Vim pela página trabalhista e quero contar o que aconteceu no meu trabalho.',2);q=g;return u})();a.addEventListener('click',function(){fixa(n);gravar(localStorage,'bsf_trab_adv',n);ev('clique_whatsapp',{local:'quem_atende',advogado:n?'heloisa':'paulo',origem:or})})});
