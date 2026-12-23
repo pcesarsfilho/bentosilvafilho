@@ -12,6 +12,7 @@ Uso:
 Formato do spec: ver o cabeçalho de render.py. Regras de conteúdo:
 - carrossel didático: capa com gancho (alternando azul e creme entre posts seguidos), miolos alternando claro (dark=false) e azul (dark=true), tela final "Salve/compartilhe" (azul);
 - toda base legal real, vigente e conferida; sem promessa de resultado, sem captação direta, sem hashtags na legenda (Provimento 205/2021);
-- fotos dos advogados (paulo, heloisa, dupla) só de vez em quando, nos posts "Conheça" ou institucionais.
+- fotos dos advogados (paulo, heloisa, dupla) só de vez em quando, nos posts "Conheça" ou institucionais;
+- enquadramento (23/12/2026): na capa com foto e texto embaixo, a pessoa precisa aparecer com ombros e tronco acima do texto, nunca só a cabeça. A foto da Dra. Heloísa já sai em 'center 70%' por padrão; conferir a imagem renderizada antes de publicar.
 
 Ícones: alerta, aneis, aviao, balanca, bloqueio, calendario, carro, cartao, casa, celular, chave, conexao, conversa, coracao, crianca, dinheiro, doc, escudo, familia, grafico, hospital, mais, mala, martelo, prato, predio, relogio, trabalho, usuario.

@@ -17,6 +17,8 @@ MONOD=b64(os.path.join(HERE,'assets','mono-escuro.svg'),'image/svg+xml')
 MONOC=b64(os.path.join(HERE,'assets','mono-claro.svg'),'image/svg+xml')
 MONO=b64(os.path.join(HERE,'assets','mono-principal.svg'),'image/svg+xml')
 FOTO={k:b64(os.path.join(ROOT,'img',k+'.jpg'),'image/jpeg') for k in ('paulo','heloisa','dupla','escritorio-1','escritorio-2','escritorio-3')}
+# enquadramento padrão por foto nas capas com texto embaixo (foto_area): mostra rosto, ombros e mãos, não só a cabeça
+POS={'heloisa':'center 70%'}
 N,G,C='#0A1326','#C5A063','#F4F0E5'
 def big(icon,size,color,sw=1.2):
     return IC[icon].replace('<svg ',f'<svg style="width:{size}px;height:{size}px;color:{color}" ').replace('stroke-width="1.8"',f'stroke-width="{sw}"')

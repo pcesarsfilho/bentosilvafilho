@@ -27,7 +27,7 @@ for i,s in enumerate(S,1):
     elif t=='conheca_capa': h=kit.conheca_capa(kit.FOTO[s['foto']],s['nome'],s.get('eb','CONHEÇA'))
     elif t=='conheca_bio': h=kit.conheca_bio(s['nome'],s['oab'],s['form'],s['atua'],s.get('l1','FORMAÇÃO'),s.get('l2','ATUAÇÃO'))
     elif t=='conheca_fim': h=kit.conheca_fim(s['frase'],s['assin'],i,T)
-    elif t=='foto_area': h=kit.foto_area(i,T,kit.FOTO[s['foto']],s['eb'],s['titulo'],s['texto'],s.get('pos','center 25%'),s.get('swipe',False))
+    elif t=='foto_area': h=kit.foto_area(i,T,kit.FOTO[s['foto']],s['eb'],s['titulo'],s['texto'],s.get('pos',kit.POS.get(s['foto'],'center 25%')),s.get('swipe',False))
     elif t=='capa_reels': h=kit.capa_reels(s['eb'],s['titulo'],s['lei'],s['adv'],s.get('icon','balanca'),s.get('dark',True))
     else: raise SystemExit('tipo desconhecido: '+t)
     f=os.path.join(out,f"{spec['nome']} - {i:02d}.html"); open(f,'w').write(h); files.append(f)
