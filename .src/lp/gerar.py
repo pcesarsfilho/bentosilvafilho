@@ -162,5 +162,6 @@ def page(p):
 </html>
 '''
 for p in PAGINAS:
+    if p.get('manual'): print('mantida (feita à mão)',p['slug']); continue
     d=os.path.join(ROOT,p['slug']); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,'index.html'),'w').write(page(p)); print('ok',p['slug'])

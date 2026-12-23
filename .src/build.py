@@ -114,10 +114,11 @@ def corpo_html(linhas):
 
 
 LP_LINK = {
+    'divorcio-em-cartorio-com-filhos-menores': ('direito-de-familia/', 'Quer entender se o divórcio pode ser feito em cartório?', 'Veja os requisitos, os documentos e como funciona o atendimento, presencial ou on-line.'),
     'inventario-em-cartorio': ('inventario/', 'Precisa fazer um inventário?', 'Veja como funciona o atendimento, do levantamento dos documentos à partilha, em cartório ou na Justiça.'),
     'negativacao-indevida-o-que-fazer': ('nome-negativado/', 'Seu nome foi negativado indevidamente?', 'Veja quando cabe a retirada do registro e a indenização, e envie seu caso.'),
     'cobranca-indevida-devolucao-em-dobro': ('nome-negativado/', 'A cobrança indevida virou negativação?', 'Veja o que fazer quando o seu nome é incluído no Serasa ou no SPC sem motivo.'),
-    'distrato-imovel-na-planta': ('compra-de-imovel/', 'Vai comprar ou já comprou um imóvel?', 'Veja como funciona a análise jurídica da compra, do contrato ao registro.'),
+    'distrato-imovel-na-planta': ('analise-contrato-compra-venda/', 'Vai comprar ou já comprou um imóvel?', 'Envie o contrato pela internet e receba a análise jurídica antes de assinar.'),
     'decimo-terceiro-salario-prazos': ('direitos-trabalhistas/', 'Tem dúvidas sobre os seus direitos trabalhistas?', 'Rescisão, horas extras, FGTS, justa causa e outras questões: veja como funciona o atendimento.'),
     'voo-cancelado-ou-atrasado-nas-ferias': ('voo-cancelado-atrasado/', 'Teve problema com um voo?', 'Veja como funciona a análise do seu caso, com atendimento on-line para todo o Brasil.'),
     'holding-familiar-quando-vale-a-pena': ('holding-familiar/', 'Quer organizar a sucessão da sua família?', 'Veja como funciona o planejamento sucessório e o estudo de viabilidade da holding.'),
@@ -206,7 +207,18 @@ except Exception:
 _urls += [f"{BASE}artigos/{x['slug']}.html" for x in sorted(arts, key=lambda x: x['data'], reverse=True) if x['data'] <= _hoje]
 if os.path.exists(os.path.join(REPO, 'politica-de-privacidade.html')):
     _urls.append(BASE + 'politica-de-privacidade.html')
-open(os.path.join(REPO, 'sitemap.xml'), 'w', encoding='utf-8').write(
+# preserva as demais páginas (en, es, análise de contrato etc.) e as datas lastmod já gravadas
+_sm = os.path.join(REPO, 'sitemap.xml')
+_mod = {}
+if os.path.exists(_sm):
+    import re as _re
+    for _u, _m in _re.findall(r'<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?', open(_sm, encoding='utf-8').read()):
+        _mod[_u] = _m
+        if _u not in _urls:
+            _urls.append(_u)
+for _x in arts:
+    _mod.setdefault(f"{BASE}artigos/{_x['slug']}.html", _x['data'])
+open(_sm, 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{u}</loc></url>\n' for u in _urls) + '</urlset>\n')
+    ''.join(f'  <url><loc>{u}</loc>' + (f'<lastmod>{_mod[u]}</lastmod>' if _mod.get(u) else '') + '</url>\n' for u in _urls) + '</urlset>\n')
 print('sitemap:', len(_urls), 'URLs')
