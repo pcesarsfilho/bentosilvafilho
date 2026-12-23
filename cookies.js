@@ -22,8 +22,8 @@
    +'.ck.on{opacity:1;transform:none}.ck h2{font:500 1.25rem/1.2 "Cormorant Garamond",Georgia,serif;color:#F3EBDD;margin:0 0 6px}.ck p{margin:0 0 14px;color:#D9D2C3}.ck a{color:#C9A55A}'
    +'.ck .b{display:flex;flex-wrap:wrap;gap:8px}.ck button{flex:1 1 150px;min-height:44px;border:1px solid #C9A55A;border-radius:0;background:transparent;color:#F3EBDD;font:600 11px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:0 12px}'
    +'.ck button:hover,.ck button:focus-visible{background:#C9A55A;color:#0E1B33;outline:none}'
-   +'@media(max-width:560px){.ck{left:12px;right:12px;max-width:none;bottom:calc(12px + env(safe-area-inset-bottom,0px))}}'
-   +'body.ck-aberto .fab{bottom:calc(220px + env(safe-area-inset-bottom,0px))}@media(min-width:561px){body.ck-aberto .fab{bottom:calc(18px + env(safe-area-inset-bottom,0px))}}'
+   +'@media(max-width:560px){.ck{left:10px;right:10px;max-width:none;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:13px 14px 14px;font-size:13px;line-height:1.45}.ck h2{display:none}.ck p{margin:0 0 10px}.ck .lg{display:none}.ck .b{flex-wrap:nowrap}.ck button{flex:1 1 0;letter-spacing:.06em}}@media(min-width:561px){.ck .cu{display:none}}'
+   +'body.ck-aberto .fab{bottom:calc(150px + env(safe-area-inset-bottom,0px))}@media(min-width:561px){body.ck-aberto .fab{bottom:calc(18px + env(safe-area-inset-bottom,0px))}}'
    +'@media (prefers-reduced-motion:reduce){.ck{transition:none}}';
   function mostrar(){
     if(document.getElementById('ck'))return;
@@ -34,8 +34,8 @@
       +'<div class="b"><button type="button" id="ck-sim">Accept cookies</button><button type="button" id="ck-nao">Decline non-essential cookies</button></div>';}
     else if(/^es/i.test(document.documentElement.lang||'')){d.innerHTML='<h2 id="ck-t">Cookies y privacidad</h2><p id="ck-d">Solo usamos el almacenamiento necesario para que el sitio funcione. Con su autorización, también usamos cookies de medición de audiencia y de publicidad de Google para entender cómo se usa el sitio. Puede cambiar su elección en cualquier momento. Más información en la <a href="'+base+'politica-de-privacidade.html#cookies">Política de privacidad</a> (en portugués).</p>'
       +'<div class="b"><button type="button" id="ck-sim">Aceptar cookies</button><button type="button" id="ck-nao">Rechazar las cookies no necesarias</button></div>';}
-    else{d.innerHTML='<h2 id="ck-t">Cookies e privacidade</h2><p id="ck-d">Usamos apenas o armazenamento necessário para o site funcionar. Com a sua autorização, também usamos cookies de medição de audiência e de anúncios do Google, para entender como o site é usado. Você pode mudar a escolha a qualquer momento. Saiba mais na <a href="'+base+'politica-de-privacidade.html#cookies">Política de privacidade</a>.</p>'
-      +'<div class="b"><button type="button" id="ck-sim">Aceitar cookies</button><button type="button" id="ck-nao">Recusar cookies que não são necessários</button></div>';}
+    else{d.innerHTML='<h2 id="ck-t">Cookies e privacidade</h2><p id="ck-d"><span class="lg">Usamos apenas o armazenamento necessário para o site funcionar. Com a sua autorização, também usamos cookies de medição de audiência e de anúncios do Google, para entender como o site é usado. Você pode mudar a escolha a qualquer momento. Saiba mais na </span><span class="cu">Só com a sua autorização usamos cookies de medição e de anúncios do Google. Você pode mudar depois. </span><a href="'+base+'politica-de-privacidade.html#cookies">Política de privacidade</a>.</p>'
+      +'<div class="b"><button type="button" id="ck-sim">Aceitar<span class="lg"> cookies</span></button><button type="button" id="ck-nao">Recusar<span class="lg"> cookies que não são necessários</span></button></div>';}
     document.body.appendChild(d);document.body.classList.add('ck-aberto');
     requestAnimationFrame(function(){d.classList.add('on');});
     function fechar(v){gravar(v);d.classList.remove('on');document.body.classList.remove('ck-aberto');setTimeout(function(){d.remove();},400);if(v==='sim')carregar();}
