@@ -35,6 +35,11 @@ def page(p):
     if p.get('comp'):
         cards=''.join(f'<div class="cmp-c{" alt" if k else ""}"><h3>{e(t)}</h3><ul>'+''.join(f'<li>{CHK}<span>{e(x)}</span></li>' for x in it)+'</ul></div>' for k,(t,it) in enumerate(p['comp']))
         comp_html=f'<section class="sec"><div class="wrap"><div class="eyebrow dk">Comparativo</div><h2>{e(p.get('comp_t','Inventário em cartório ou na Justiça'))}</h2><div class="cmp">{cards}</div><p class="cmp-note">{e(p.get('comp_note','A escolha depende dos herdeiros, dos bens e dos documentos. Essa análise é a primeira etapa do nosso atendimento.'))}</p></div></section>'
+    dest_html=''
+    if p.get('destaque'):
+        d=p['destaque']; dwa=f"https://wa.me/{p['wa']}?text="+urllib.parse.quote(d['msg'])
+        dc=''.join(f'<div class="hip"><span class="hip-ic">{IC[i]}</span><h3>{e(t)}</h3><p>{e(x)}</p></div>' for i,t,x in d['cards'])
+        dest_html=f'<section class="sec alt" id="{d["id"]}"><div class="wrap"><div class="eyebrow dk">{e(d["eyebrow"])}</div><h2>{e(d["t"])}</h2><p class="body" style="margin:-10px 0 28px;max-width:78ch">{e(d["p"])}</p><div class="hips">{dc}</div><div class="mid-cta"><p>{e(d["cta_p"])}</p><a class="wa-btn wa-md" href="{dwa}" target="_blank" rel="noopener" data-track="whatsapp_{d["id"]}">{WA_ICON}<span>{e(d["cta"])}</span></a></div></div></section>'
     chips=''.join(f'<li>{CHK}{e(c)}</li>' for c in p['chips'])
     url=BASE+p['slug']+'/'
     adv,oab=p['adv']
@@ -43,7 +48,7 @@ def page(p):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(p['title'])} | Poços de Caldas e todo o Brasil</title>
+<title>{e(p.get('title_seo') or p['title']+' | Poços de Caldas e todo o Brasil')}</title>
 <meta name="description" content="{e(p['desc'])}">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0E1B33">
@@ -58,7 +63,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap">
 <!-- Google Analytics / Google Ads: quando tiver o ID (G-XXXX ou AW-XXXX), troque GTAG_ID abaixo. A medição só carrega depois que o visitante aceitar os cookies (cookies.js). -->
-<script>window.BSF_GTAG='GTAG_ID';</script>
+<script>window.BSF_GTAG='G-932ENZRRC8';</script>
 <script src="../cookies.js" defer></script>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"LegalService","name":"Bento & Silva Filho Advogados","url":url,"image":BASE+"img/og.jpg","telephone":"+"+p['wa'],"address":{"@type":"PostalAddress","streetAddress":"Av. Dr. David Benedito Ottoni, 645, sala 02, Jardim dos Estados","addressLocality":"Poços de Caldas","addressRegion":"MG","postalCode":"37701-069","addressCountry":"BR"},"areaServed":[{"@type":"City","name":"Poços de Caldas"},{"@type":"State","name":"Minas Gerais"},{"@type":"State","name":"São Paulo"},{"@type":"Country","name":"Brasil"}],"description":p['desc']},ensure_ascii=False)}</script>
 <style>{CSS}</style>
@@ -79,7 +84,7 @@ def page(p):
   </div>
   <div class="hero-art">{getattr(ilus,p['ilus'])}</div>
 </div></section>
-{stats_html}
+{stats_html}{p.get("extra","")}{dest_html}
 
 <section class="sec"><div class="wrap">
   <div class="eyebrow dk">Hipóteses</div>

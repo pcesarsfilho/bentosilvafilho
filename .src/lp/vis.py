@@ -66,8 +66,8 @@ VIS = {
    stats=[('Na hora','avise o banco e peça o MED do Pix','Mecanismo Especial de Devolução'),('Súmula 479','o banco responde por fraudes de terceiros em operações bancárias','STJ'),('5 anos','para pedir reparação como consumidor','CDC, art. 27')],
    linha_t='Caiu em um golpe? Siga esta ordem',
    linha=[('Imediato','Ligue para o banco e peça o bloqueio'),('Mesmo dia','Peça o MED e registre o B.O.'),('Guarde','Prints, extratos e protocolos'),('Análise','Contestação e, se cabível, ação')]),
- 'direito-de-familia': dict(ic=['aneis','crianca','dinheiro','casa','coracao','balanca'],
-   stats=[('Sem prazo','o divórcio pode ser pedido a qualquer tempo','CF, art. 226, § 6º'),('Compartilhada','é a regra da guarda dos filhos','Código Civil, art. 1.584, § 2º'),('3 parcelas','de pensão em atraso podem ser cobradas sob pena de prisão','STJ, Súmula 309')],
+ 'direito-de-familia': dict(ic=['balanca','crianca','dinheiro','casa','coracao','alerta'],
+   stats=[('Sem prazo','o divórcio pode ser pedido a qualquer tempo','CF, art. 226, § 6º'),('Em cartório','quando há acordo, por escritura pública e com advogado','CPC, art. 733'),('3 parcelas','de pensão em atraso podem ser cobradas sob pena de prisão','STJ, Súmula 309')],
    linha_t='Do acordo à decisão',
-   linha=[('Conversa','Entender a situação da família'),('Acordo?','Cartório ou Justiça'),('Filhos','Guarda, convivência e pensão'),('Bens','Partilha conforme o regime')]),
+   linha=[('Conversa','Entender a situação da família'),('Acordo?','Cartório ou Justiça'),('Filhos e bens','Guarda, pensão e partilha'),('Conclusão','Escritura ou sentença e averbação')]),
 }
